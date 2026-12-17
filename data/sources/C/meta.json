@@ -1,0 +1,23 @@
+{
+  "id": "C",
+  "old": {
+    "label": "FDA early alert",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-tubing-set-issue-icu-medical",
+    "archiveUrl": "https://web.archive.org/web/20260528052910/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-tubing-set-issue-icu-medical",
+    "snapshot": "20260528052910",
+    "pageDate": "05/27/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "0c69faa30c986a0b1da6acde470b581c0f3d8d4cf9ae8c282e7c38120cff513a",
+    "blindSha256": "a43ad4e253266b560325e4558eff4ae682c6ef0e4680505d89b96750d8e1c40d"
+  },
+  "new": {
+    "label": "FDA later update",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/iv-tubing-set-correction-icu-medical-updates-use-instructions-iv-tubing-sets",
+    "archiveUrl": "https://web.archive.org/web/20261206085725/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/iv-tubing-set-correction-icu-medical-updates-use-instructions-iv-tubing-sets",
+    "snapshot": "20261206085725",
+    "pageDate": "10/05/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "950104bbdec2a59124e9fe43800194641cffe187388914b5587b2a2b40446073",
+    "blindSha256": "9c214aa3932945429f06dcd2d05764d1ba7570d3a942b158002d5d94418bacf8"
+  }
+}

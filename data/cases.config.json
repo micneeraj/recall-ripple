@@ -1,0 +1,203 @@
+{
+  "fdaBase": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/",
+  "cases": [
+    {
+      "id": "A",
+      "key": "avid-iv-start-kit",
+      "title": "AVID IV Start Kit KRIV26-02, BD ChloraPrep applicator",
+      "oldIsRestatement": true,
+      "early": {
+        "ts": "20260906000057",
+        "slug": "early-alert-iv-start-kit-issue-avid-medical"
+      },
+      "later": {
+        "ts": "20261207012017",
+        "slug": "convenience-kit-recall-avid-medical-removes-convenience-kits-affected-bd-chloraprep-applicator-0"
+      },
+      "restatedPrefixes": [
+        "Be aware that these kits were previously identified",
+        "The prior AVID Medical notification issued on July 22, 2026"
+      ],
+      "actionPrefix": "The prior AVID Medical notification issued on July 22, 2026",
+      "inventory": [
+        {
+          "label": "Kit KRIV26-02",
+          "kind": "product",
+          "patterns": [
+            "KRIV26-02"
+          ]
+        },
+        {
+          "label": "Kit lot 1658437",
+          "kind": "lot",
+          "patterns": [
+            "1658437"
+          ]
+        },
+        {
+          "label": "UDI 10809160460481",
+          "kind": "product",
+          "patterns": [
+            "10809160460481"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "key": "relay-pro-stent-graft",
+      "title": "Relay Pro thoracic stent graft (Bolton Medical / Terumo Aortic)",
+      "early": {
+        "ts": "20260428205918",
+        "slug": "early-alert-thoracic-stent-graft-issue-bolton-medical"
+      },
+      "later": {
+        "ts": "20261212130528",
+        "slug": "thoracic-stent-graft-recall-bolton-medical-removes-relay-pro-system"
+      },
+      "actionPrefix": "Consider alternative stent graft options prior to use",
+      "reasonPrefix": "Bolton Medical stated that in some cases the graft is unable to unclasp",
+      "inventory": [
+        {
+          "label": "Relay Pro Thoracic Stent Graft System, N4 non-bare stent configuration 32mm and above",
+          "kind": "product",
+          "patterns": [
+            "Relay Pro Thoracic Stent Graft System, N4: Non-Bare Stent Configuration 32mm and above"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "key": "icu-iv-tubing",
+      "title": "ICU Medical IV tubing sets with drip chambers",
+      "early": {
+        "ts": "20260528052910",
+        "slug": "early-alert-iv-tubing-set-issue-icu-medical"
+      },
+      "later": {
+        "ts": "20261206085725",
+        "slug": "iv-tubing-set-correction-icu-medical-updates-use-instructions-iv-tubing-sets"
+      },
+      "actionPrefix": "Users should inspect all devices prior to use for any evidence of compromise",
+      "reasonPrefix": "ICU Medical stated that they are conducting an investigation",
+      "inventory": [
+        {
+          "label": "ICU Medical IV tubing sets",
+          "kind": "product",
+          "patterns": [
+            "IV tubing sets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "key": "avid-namic-syringes",
+      "title": "AVID convenience kits with Namic RA syringes",
+      "early": {
+        "ts": "20260418105142",
+        "slug": "early-alert-convenience-kit-issue-avid-medical"
+      },
+      "later": {
+        "ts": "20260614035104",
+        "slug": "convenience-kit-recall-avid-medical-removes-convenience-kits-containing-namic-ra-syringes"
+      },
+      "actionPrefix": "Identify kits with affected syringes. Apply over-labels",
+      "reasonPrefix": "AVID Medical initiated an urgent Medical Device Recall notification",
+      "inventory": [
+        {
+          "label": "Kit EAMC1000-05",
+          "kind": "product",
+          "patterns": [
+            "EAMC1000-05"
+          ]
+        },
+        {
+          "label": "Kit SAMM066-15",
+          "kind": "product",
+          "patterns": [
+            "SAMM066-15"
+          ]
+        },
+        {
+          "label": "Kit SELF131-05",
+          "kind": "product",
+          "patterns": [
+            "SELF131-05"
+          ]
+        },
+        {
+          "label": "Kit WAFB208-02",
+          "kind": "product",
+          "patterns": [
+            "WAFB208-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "key": "arrow-spring-wire-guide",
+      "title": "Arrow spring wire guide products",
+      "early": {
+        "ts": "20261117111854",
+        "slug": "early-alert-arrow-international-removes-products-containing-spring-wire-guide-components"
+      },
+      "later": {
+        "ts": "20261205022848",
+        "slug": "spring-wire-guide-recall-arrow-international-removes-products-containing-spring-wire-guide"
+      },
+      "actionPrefix": "Identify and quarantine all affected devices",
+      "reasonPrefix": "Arrow International, a subsidiary of Teleflex Incorporated, stated there is a potential quality issue",
+      "inventory": [
+        {
+          "label": "Arrow Marked Guidewire Hydrophilic-Coated Nitinol",
+          "kind": "product",
+          "patterns": [
+            "Arrow Marked Guidewire Hydrophilic-Coated Nitinol"
+          ]
+        },
+        {
+          "label": "Pressure Injectable One-Lumen PICC",
+          "kind": "product",
+          "patterns": [
+            "Pressure Injectable One-Lumen PICC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "key": "cardinal-presource-alaris",
+      "title": "Cardinal Health Presource kits with BD Alaris infusion sets",
+      "early": {
+        "ts": "20261020181842",
+        "slug": "early-alert-cardinal-health-updates-use-instructions-presource-packs-containing-bd-alaris-pump"
+      },
+      "later": {
+        "ts": "20261206182507",
+        "slug": "convenience-kit-correction-cardinal-health-updates-use-instructions-presource-packs-containing-bd"
+      },
+      "actionPrefix": "Identify affected product in inventory. Review the Pump Infusion Set Performance",
+      "reasonPrefix": "BD stated that some Alaris Pump sets with restrictive components",
+      "inventory": [
+        {
+          "label": "Cardinal Health Presource kits",
+          "kind": "product",
+          "patterns": [
+            "Presource"
+          ]
+        },
+        {
+          "label": "BD Alaris Pump Infusion Sets",
+          "kind": "product",
+          "patterns": [
+            "BD Alaris Pump Infusion Sets"
+          ]
+        }
+      ],
+      "substitutionNote": "The page named in the project notes (convenience-kit-correction-cardinal-health-issues-correction-...) could not be retrieved from FDA or the Internet Archive. This is the other Cardinal Health Presource / BD Alaris notice, with both texts available."
+    }
+  ]
+}

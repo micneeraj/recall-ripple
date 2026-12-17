@@ -1,12 +1,12 @@
 // Usage: node scripts/fetch-page.mjs <wayback-timestamp> <fda-slug> <outPrefix>
 // Downloads the raw archived FDA page and writes <outPrefix>.html and <outPrefix>.txt (main text only).
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 const [ts, slug, out] = process.argv.slice(2);
 const orig = `https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/${slug}`;
 const url = `https://web.archive.org/web/${ts}id_/${orig}`;
-const res = await fetch(url);
-if (!res.ok) { console.error('HTTP', res.status, url); process.exit(1); }
-const html = await res.text();
+let html=""; for (let i=0;i<6 && html.length<2000;i++){ try{ html = execFileSync("curl",["-s","-L","--compressed","-m","60","-A","Mozilla/5.0 recall-ripple-research",url],{maxBuffer:50e6}).toString("utf8"); }catch(e){} if (html.length<2000) await new Promise(r=>setTimeout(r,15000)); }
+if (html.length<2000){ console.error("failed",url); process.exit(1); }
 fs.writeFileSync(out + '.html', html);
 // Keep only the article body: from the page <h1> to the "Content current as of" line.
 let body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');

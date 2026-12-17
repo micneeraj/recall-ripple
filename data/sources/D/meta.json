@@ -1,0 +1,23 @@
+{
+  "id": "D",
+  "old": {
+    "label": "FDA early alert",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-convenience-kit-issue-avid-medical",
+    "archiveUrl": "https://web.archive.org/web/20260418105142/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-convenience-kit-issue-avid-medical",
+    "snapshot": "20260418105142",
+    "pageDate": "04/10/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "d650d0354188b4149af87ed0ad41047efd58b3bb01ec6b1d4f6d051f82fd6100",
+    "blindSha256": "fd31525dcb7d4ae96710030795c34424cc55e1f4aeea2b9e363aacfa71db991f"
+  },
+  "new": {
+    "label": "FDA later update",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/convenience-kit-recall-avid-medical-removes-convenience-kits-containing-namic-ra-syringes",
+    "archiveUrl": "https://web.archive.org/web/20260614035104/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/convenience-kit-recall-avid-medical-removes-convenience-kits-containing-namic-ra-syringes",
+    "snapshot": "20260614035104",
+    "pageDate": "05/12/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "c8992012080c7b352d98824b07da9a6861d7df3930f0918a5d79c9d9b806f4a4",
+    "blindSha256": "41df458dc8a3977c7f70e3effff1984669584406c6679377a350a53fcce69bd7"
+  }
+}

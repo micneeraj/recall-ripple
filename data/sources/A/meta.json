@@ -1,0 +1,26 @@
+{
+  "id": "A",
+  "old": {
+    "label": "July instruction, as restated by FDA",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-start-kit-issue-avid-medical",
+    "archiveUrl": "https://web.archive.org/web/20260906000057/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-start-kit-issue-avid-medical",
+    "snapshot": "20260906000057",
+    "pageDate": "08/28/2026",
+    "noticeDate": "July 22, 2026",
+    "note": "Sentences FDA published in the August notice restating AVID's earlier instruction. AVID's original July letter was not found.",
+    "retrieved": "2026-12-17",
+    "sha256": "c5f5a4b981abf1cf0864d8b775bc60176d3c3912d07b6b71ab782d3cba7b6cb0",
+    "blindSha256": "c5f5a4b981abf1cf0864d8b775bc60176d3c3912d07b6b71ab782d3cba7b6cb0"
+  },
+  "new": {
+    "label": "FDA early alert, 20 August 2026 letter",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-start-kit-issue-avid-medical",
+    "archiveUrl": "https://web.archive.org/web/20260906000057/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-iv-start-kit-issue-avid-medical",
+    "snapshot": "20260906000057",
+    "pageDate": "08/28/2026",
+    "noticeDate": "August 20, 2026",
+    "retrieved": "2026-12-17",
+    "sha256": "8130f141fff099c6e9724963df5005d91a8aca238dcd1c7e7c88113fe29905bc",
+    "blindSha256": "ff52c2c9f13a34b8945812e3a10a049d8dcedb415aba152ccb5f8d330e047764"
+  }
+}

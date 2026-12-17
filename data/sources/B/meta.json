@@ -1,0 +1,23 @@
+{
+  "id": "B",
+  "old": {
+    "label": "FDA early alert",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-thoracic-stent-graft-issue-bolton-medical",
+    "archiveUrl": "https://web.archive.org/web/20260428205918/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-thoracic-stent-graft-issue-bolton-medical",
+    "snapshot": "20260428205918",
+    "pageDate": "04/28/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "f6a1da847f7cdf185039deb9502b41456e88284389cb3f9a45388312f922d231",
+    "blindSha256": "60685305b8abf0838bb2ab42bf6b00b57680937ac0f7db5679449e0035174457"
+  },
+  "new": {
+    "label": "FDA later update",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/thoracic-stent-graft-recall-bolton-medical-removes-relay-pro-system",
+    "archiveUrl": "https://web.archive.org/web/20261212130528/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/thoracic-stent-graft-recall-bolton-medical-removes-relay-pro-system",
+    "snapshot": "20261212130528",
+    "pageDate": "07/17/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "c2ca85367ec48c5094118bbdc49dd46ce67cdf81c13511dc5623c07dc80000ea",
+    "blindSha256": "280b5dd8883b1c1dca209943d26ec4115b9ad60330f148af8bf4b4426f827ace"
+  }
+}

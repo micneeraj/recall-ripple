@@ -1,21 +1,135 @@
 modules:
+  # The Rovo agent. Its instructions live in a separate file (prompts/recall-ripple-agent.txt).
+  rovo:agent:
+    - key: recall-ripple-agent
+      name: Recall Ripple
+      description: Checks whether new FDA or supplier evidence breaks the reason for an old closed safety decision.
+      prompt: resource:agent-prompts;recall-ripple-agent.txt
+      conversationStarters:
+        - Check decision RR-1 against its new notice
+        - Which closed decisions can you check?
+      actions:
+        - list-decisions
+        - get-decision-case
+        - submit-assessment
+        - get-audit-trail
+
+  # Read-only tools only. submit-assessment, approve and reject are never exposed here.
+  rovo:mcp:
+    - key: recall-ripple-mcp
+      name: Recall Ripple (read only)
+      tools:
+        - list-decisions
+        - get-decision-case
+        - get-audit-trail
+
+  action:
+    - key: list-decisions
+      name: List decisions
+      description: Lists the closed safety decisions Recall Ripple holds, with the status of each check.
+      actionVerb: GET
+      function: list-decisions-fn
+    - key: get-decision-case
+      name: Get decision case
+      description: Returns one decision with its reason, the old source text, the new notice text and the code-made product and lot match.
+      actionVerb: GET
+      function: get-decision-case-fn
+      inputs:
+        issueKey:
+          title: Decision issue key
+          type: string
+          description: The Jira key of the closed decision issue, for example KAN-5.
+    - key: submit-assessment
+      name: Submit assessment
+      description: Saves the verdict after the evidence gate checks both quotes, and raises an impact issue when one is needed.
+      actionVerb: CREATE
+      function: submit-assessment-fn
+      inputs:
+        issueKey:
+          title: Decision issue key
+          type: string
+          description: The Jira key of the decision being checked.
+        verdict:
+          title: Verdict
+          type: string
+          description: One of NO_LONGER_HOLDS, STRICTER_THAN_NEEDED, STILL_HOLDS, NOT_ENOUGH_EVIDENCE.
+        oldAssumption:
+          title: Old assumption
+          type: string
+          description: The assumption behind the old decision, in one plain sentence.
+        oldQuote:
+          title: Old quote
+          type: string
+          description: A sentence copied word for word from the old source.
+        newQuote:
+          title: New quote
+          type: string
+          description: A sentence copied word for word from the new notice.
+        whatChanged:
+          title: What changed
+          type: string
+          description: What the new evidence changes, in plain words.
+        actionNeeded:
+          title: Action needed
+          type: string
+          description: The action a human should take, taken from the new notice.
+        confidenceNote:
+          title: Confidence note
+          type: string
+          description: What is certain and what is not.
+    - key: get-audit-trail
+      name: Get audit trail
+      description: Returns the audit trail for a decision, oldest first.
+      actionVerb: GET
+      function: get-audit-trail-fn
+      inputs:
+        issueKey:
+          title: Decision issue key
+          type: string
+          description: The Jira key of the decision.
+
   jira:issuePanel:
-    - key: recall-ripple-app-hello-world-panel
-      resource: main
+    - key: recall-ripple-panel
+      resource: panel
       resolver:
-        function: resolver
-      viewportSize: medium
-      title: recall-ripple-app
+        function: panel-resolver
+      viewportSize: large
+      title: Recall Ripple
       icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+
+  jira:adminPage:
+    - key: recall-ripple-setup
+      resource: setup
+      resolver:
+        function: panel-resolver
+      title: Recall Ripple setup
+
   function:
-    - key: resolver
-      handler: index.handler
+    - key: panel-resolver
+      handler: index.panelHandler
+    - key: list-decisions-fn
+      handler: index.listDecisions
+    - key: get-decision-case-fn
+      handler: index.getDecisionCase
+    - key: submit-assessment-fn
+      handler: index.submitAssessment
+    - key: get-audit-trail-fn
+      handler: index.getAuditTrail
+
 resources:
-  - key: main
-    path: static/hello-world/build
+  - key: agent-prompts
+    path: prompts
+  - key: panel
+    path: static/panel/build
+  - key: setup
+    path: static/setup/build
+
 permissions:
   scopes:
+    - storage:app
     - read:jira-work
+    - write:jira-work
+
 app:
   runtime:
     name: nodejs26.x

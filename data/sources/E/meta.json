@@ -1,0 +1,23 @@
+{
+  "id": "E",
+  "old": {
+    "label": "FDA early alert",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-arrow-international-removes-products-containing-spring-wire-guide-components",
+    "archiveUrl": "https://web.archive.org/web/20261117111854/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-arrow-international-removes-products-containing-spring-wire-guide-components",
+    "snapshot": "20261117111854",
+    "pageDate": "11/10/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "2c50e1302cd877d3e12da9175e10b0fcbd1f727d5928b04d5127ae9366a885fc",
+    "blindSha256": "2c50e1302cd877d3e12da9175e10b0fcbd1f727d5928b04d5127ae9366a885fc"
+  },
+  "new": {
+    "label": "FDA later update",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/spring-wire-guide-recall-arrow-international-removes-products-containing-spring-wire-guide",
+    "archiveUrl": "https://web.archive.org/web/20261205022848/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/spring-wire-guide-recall-arrow-international-removes-products-containing-spring-wire-guide",
+    "snapshot": "20261205022848",
+    "pageDate": "11/30/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "aced3e624fbc23195d8edf35b839b8ee175042e7e418b500990cb1ab84027a83",
+    "blindSha256": "94b9b74516ab5ea0c7683df96ce6792bbfcbda26f688a45ee3a13bf14cecbeb7"
+  }
+}

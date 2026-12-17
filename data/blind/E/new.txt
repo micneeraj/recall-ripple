@@ -1,0 +1,43 @@
+Spring Wire Guide Recall: Arrow International Removes Products Containing Spring Wire Guide Components
+This recall involves removing certain devices from where they are used or sold. The FDA has identified this recall as the most serious type. This device may cause serious injury or death if you continue to use it.
+Affected Product
+The FDA is aware that Arrow International, a subsidiary of Teleflex Incorporated, has issued a letter to affected customers recommending certain products which contain Spring Wire Guide components be removed from where they are used or sold. Affected devices:
+Arrow Marked Guidewire Hydrophilic-Coated Nitinol
+Arrow Marked Guidewire Hydrophilic-Coated Stainless Steel
+Pressure Injectable Arrowg+ard Blue Advance One-Lumen PICC with 130 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance One-Lumen PICC with 80 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance Three-Lumen PICC with 130 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance Two-Lumen PICC with 130 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance Two-Lumen PICC with 80 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance One-Lumen JACC with 80 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance One-Lumen PICC Kit pre-loaded with Arrow VPS Precision Stylet
+Pressure Injectable Arrowg+ard Blue Advance Three-Lumen JACC with 80 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance Two-Lumen JACC with 80 cm Hydrophilic-Coated Nitinol Guidewire
+Pressure Injectable Arrowg+ard Blue Advance Two-Lumen PICC Kit pre-loaded with Arrow VPS Precision Stylet
+Pressure Injectable One-Lumen PICC
+Pressure Injectable One-Lumen PICC with 130 cm Wire
+Pressure Injectable One-Lumen PICC with 80 cm Wire
+Pressure Injectable Three-Lumen PICC
+Pressure Injectable Three-Lumen PICC with 130 cm Wire
+Pressure Injectable Three-Lumen PICC with 80 cm Wire
+Pressure Injectable Two-Lumen PICC
+Pressure Injectable Two-Lumen PICC with 130 cm Wire
+Pressure Injectable Two-Lumen PICC with 80 cm Wire
+Full list of affected products.
+What to Do
+Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.
+On November 5, 2026, Arrow International sent all affected customers a letter recommending the following actions:
+Immediately check your inventory for affected product. Cease use and distribution of affected product and immediately quarantine.
+Contact Teleflex Customer Service to return affected product.
+Provide a copy of this recall notice to all customers who have received impacted product.
+Reason for Recall
+Arrow International, a subsidiary of Teleflex Incorporated, stated there is a potential quality issue affecting the supplied hydrophilic coated Spring Wire Guide (SWG) components. Teleflex has confirmed the coating may swell inconsistently when hydrated with saline leading to clumping of the coating and potential for detachment.
+Detachment of the hydrophilic coating could result in particle release into the blood stream, increasing the risk of emboli. Hydrophilic polymer emboli may have adverse health consequences, including inflammation, thrombosis, ischemia, tissue injury, stroke, further intervention, or death.
+As of November 5, 2026, Arrow International has reported no serious injuries or deaths associated with this issue.
+Device Use
+Arrow coated guidewires help place catheters in blood vessels. The affected products also include pressure-injectable catheters containing these guidewires, used to deliver medicines and fluids and collect blood samples.
+Related Early Alert: Heraeus Medical Components Removes Vascular Guidewires
+Additional Company Resources
+Company-provided information is posted here by the FDA as a public service.
+EIF-000614---Field-Safety-Notice---English
+11/30/2026
