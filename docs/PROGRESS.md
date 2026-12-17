@@ -19,3 +19,12 @@ Not yet done: Rovo agent run (BLOCKED: Ask Rovo is not visible on the site; no R
 Found: loadCases may run twice (RR-1 audit shows 2 load entries) because one call creates six issues and probably exceeds the function time; decision issues were not closed (tryClose does not move them to Done). Both to fix.
 Browser: one Chrome window with debug port 9333, profile in .playwright-session (git-ignored). Google blocks sign-in in Playwright-launched browsers.
 Waiting on: Rovo availability. After AVID works: Node 24.22.1+, newer Forge CLI, app.rovo, redeploy.
+
+## Stage 3: demo site and first real Rovo run (18 Dec 2026)
+- micneeraj.atlassian.net has no Rovo (free developer site). Not used further, settings untouched (I did create project RR there and added the user to its roles).
+- forge site provision gave demo site one-atlas-c0v2l.atlassian.net (active until 2027-03-17). No terms, price or card were shown. App installed with forge install --demo-site (development). Same Chrome window, no new sign-in.
+- Ask Rovo visible; agent "Recall Ripple" found in the agent picker. Demo org credits: 0 of 202,000, reset 16 Jan 2027, pay-as-you-go Disabled.
+- Fixed: loadCase one at a time (no double "case loaded"); decision issues now close (RR-1 Done).
+- Real Rovo run 1 on RR-1 (AVID), "Check decision RR-1 against its new notice.": agent called get-decision-case, then submit-assessment; Rovo asked the user to confirm the write ("Please review", Confirm selected); after confirm the gate accepted the quotes, verdict NO_LONGER_HOLDS, impact issue RR-7 created and linked ("relates to"); panel on RR-1 shows the verdict, Then/Now, affected kit/lot, "made by Recall Ripple agent (Rovo)".
+- Credit meter still showed 0 after the run (delay of hours). Cost per run NOT yet confirmed. No second run until the meter shows it.
+- Not done: Approve/Reject clicked by a person, dark mode screenshots, Hallmark audit, other five cases, blind eval, MCP test, README.
