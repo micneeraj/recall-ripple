@@ -1,5 +1,6 @@
 // The evidence gate. Runs BEFORE anything is saved. Pure code, no AI.
 const { quoteInSource } = require('./text');
+const { strayNumbers } = require('./match');
 
 const VERDICTS = ['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED', 'STILL_HOLDS', 'NOT_ENOUGH_EVIDENCE'];
 const NEEDS_BOTH_QUOTES = ['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED'];
@@ -27,6 +28,10 @@ function checkEvidence(input, caseData) {
   const allowedProducts = new Set((caseData.match?.products ?? []).map(String));
   for (const l of input.lots ?? []) if (!allowedLots.has(String(l))) reasons.push(`Lot "${l}" is not in the code match.`);
   for (const p of input.products ?? []) if (!allowedProducts.has(String(p))) reasons.push(`Product "${p}" is not in the code match.`);
+
+
+  const stray = strayNumbers([input.oldAssumption, input.whatChanged, input.actionNeeded, input.confidenceNote], [...allowedLots], caseData.oldSource?.text, caseData.newSource?.text);
+  if (stray.length) reasons.push(`The number(s) ${stray.join(', ')} appear in your text but not in the code match or the sources.`);
 
   return reasons.length ? { ok: false, reasons } : { ok: true };
 }
