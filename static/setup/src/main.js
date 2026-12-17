@@ -11,7 +11,8 @@ function draw() {
   const mode = h('select', { id: 'mode' },
     h('option', { value: 'full' }, 'Full notice text (for the live demo)'),
     h('option', { value: 'blind' }, 'Blind copies (for the fair test; no issues are raised)'));
-  const load = h('button', { class: 'btn primary', disabled: !!busy, onclick: async () => {
+  const noProject = !state.projects.length;
+  const load = h('button', { class: 'btn primary', disabled: !!busy || noProject, onclick: async () => {
     busy = 'load'; message = ''; draw();
     try { const r = await invoke('loadCases', { projectKey: project.value, mode: mode.value }); message = `Loaded ${r.loaded.length} cases: ` + r.loaded.map((x) => x.issueKey).join(', ') + '.'; await refresh(); }
     catch (e) { message = 'Could not load the cases: ' + (e.message || e); }
@@ -47,6 +48,7 @@ function draw() {
     h('p', {}, 'Recall Ripple checks whether new outside evidence, such as an FDA notice, has broken the reason behind an old closed safety decision. It stays quiet when the advice still stands.'),
     h('section', { class: 'section' }, h('h2', {}, 'Load the six public FDA cases'),
       h('p', { class: 'muted' }, 'Creates six closed decision issues in the project you choose. They are reconstructed from public FDA notices for demonstration.'),
+      noProject ? h('p', { class: 'err', role: 'alert' }, 'This site has no Jira project yet. Create one (any type), then reload this page.') : null,
       h('div', {}, h('label', { for: 'project' }, 'Project'), project),
       h('div', {}, h('label', { for: 'mode' }, 'Text to use'), mode),
       h('div', { class: 'row' }, load), message ? h('p', { role: 'status' }, message) : null),

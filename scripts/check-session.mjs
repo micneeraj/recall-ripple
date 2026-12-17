@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import path from 'node:path';
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ storageState: path.resolve(import.meta.dirname, '../.playwright-session/state.json'), viewport: { width: 1360, height: 900 } });
+const page = await ctx.newPage();
+await page.goto('https://micneeraj.atlassian.net/jira/your-work', { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(6000);
+console.log('URL', page.url());
+await page.screenshot({ path: 'eval/shots/session-check.png' });
+await browser.close();

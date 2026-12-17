@@ -12,3 +12,10 @@ Forge CLI 16.2.0 needs Node >=24.22.1; kept CLI 14.2.0 on Node 24.20.0 (not chan
 - FDA live pages block scripts (404 to curl); the early-alert slug from the prompt now redirects to the later recall page. Original early-alert text must come from Internet Archive (snapshot 20260917144427 exists, fetched as raw HTML).
 - The page-reading agent cannot return verbatim text, so exact text must be saved with curl/Playwright, not by agent.
 - Waiting on: Neeraj runs `forge login`.
+
+## Stage 2: real Jira (18 Dec 2026)
+Works in real Jira (seen): app deployed to development and installed on micneeraj.atlassian.net; setup page renders; project RR (Recall Ripple Demo) created by me because the site had none; six decision issues RR-1..RR-6 created from the setup page; issue panel shows the "Not checked yet" state on RR-1 (light mode screenshot eval/shots/rr1-panel-added.png).
+Not yet done: Rovo agent run (BLOCKED: Ask Rovo is not visible on the site; no Rovo text in top bar, sidebar or issue view), verdict, impact issue, approve/reject, audit with a verdict, dark mode check, Hallmark audit.
+Found: loadCases may run twice (RR-1 audit shows 2 load entries) because one call creates six issues and probably exceeds the function time; decision issues were not closed (tryClose does not move them to Done). Both to fix.
+Browser: one Chrome window with debug port 9333, profile in .playwright-session (git-ignored). Google blocks sign-in in Playwright-launched browsers.
+Waiting on: Rovo availability. After AVID works: Node 24.22.1+, newer Forge CLI, app.rovo, redeploy.
