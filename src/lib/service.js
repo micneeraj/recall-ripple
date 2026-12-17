@@ -10,6 +10,12 @@ const { canDecide } = require('./approval');
 const LABEL = "Reconstructed from public FDA notices for demonstration. Not a real company's internal record.";
 const NEEDS_REVIEW = ['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED'];
 
+/** Rows for the Affected table. Every value is checked against the new notice by code. */
+function affectedRows(def, newText, match) {
+  if (def.affectedRows) return def.affectedRows.filter((r) => [r.catalogue, r.lot].every((v) => !v || newText.includes(v)));
+  return match.products.map((p) => ({ item: p, catalogue: null, lot: null }));
+}
+
 function makeService({ store, jira, cases, now = () => new Date().toISOString() }) {
   const byId = (id) => cases.find((c) => c.id === id);
 
@@ -41,6 +47,7 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
       decision: { actionQuote: c.def.decision.actionQuote, reasonQuote: c.def.decision.reasonQuote },
       oldSource: pubSrc(c.oldSource), newSource: pubSrc(c.newSource),
       match,
+      affected: affectedRows(c.def, c.newSource.text, match),
     };
   }
   const pubSrc = (s) => ({ label: s.label, url: s.url, date: s.pageDate ?? null, noticeDate: s.noticeDate ?? null, sha256: s.sha256, note: s.note ?? null, retrieved: s.retrieved ?? null, pasted: !!s.pasted });

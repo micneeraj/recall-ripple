@@ -121,7 +121,8 @@ for (const c of cfg.cases) {
   }
   fs.writeFileSync(path.join(root, 'data/sources', c.id, 'meta.json'), JSON.stringify({ id: c.id, old: oldMeta, new: newMeta }, null, 2));
 
-  cases.push({ id: c.id, key: c.key, title: c.title, decision: { actionQuote: action, reasonQuote: reason }, inventory: c.inventory,
+  for (const r of c.affectedRows ?? []) for (const v of [r.catalogue, r.lot]) if (v && !newText.includes(v)) throw new Error(`${c.id}: affected row value not in new source: ${v}`);
+  cases.push({ id: c.id, key: c.key, title: c.title, affectedRows: c.affectedRows ?? null, decision: { actionQuote: action, reasonQuote: reason }, inventory: c.inventory,
     full: { old: { ...oldMeta, text: oldText }, new: { ...newMeta, text: newText } },
     blind: { old: { ...oldMeta, text: blindOld, sha256: oldMeta.blindSha256 }, new: { ...newMeta, text: blindNew, sha256: newMeta.blindSha256 } },
     laterPageForBaselines: { text: later, url: url(c.later) } });
