@@ -48,7 +48,12 @@
           "catalogue": "KRIV26-02",
           "lot": "1658437"
         }
-      ]
+      ],
+      "recall": {
+        "number": "Z-3194-2026",
+        "file": "data/sources/openfda-avid-1658437.json",
+        "noticeDate": "2026-07-22"
+      }
     },
     {
       "id": "B",

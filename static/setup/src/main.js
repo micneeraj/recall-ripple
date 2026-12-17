@@ -28,6 +28,18 @@ function draw() {
     busy = ''; draw();
   } }, busy === 'load' ? 'Loading' : 'Load the six public FDA cases');
 
+  const copyCase = h('select', { id: 'copycase' }, ['A','B','C','D','E','F'].map((c) => h('option', { value: c }, c === 'A' ? 'A  AVID IV start kit (the main demo)' : 'Case ' + c)));
+  const copyBtn = h('button', { class: 'btn', disabled: !!busy || noProject, onclick: async () => {
+    busy = 'copy'; message = ''; draw();
+    try { const r = await invoke('loadCopy', { caseId: copyCase.value, projectKey: project.value }); message = r.ok ? `New unchecked copy created: ${r.issueKey}. Open it to see "Not checked yet".` : r.error; await refresh(); } catch (e) { message = 'Could not create the copy: ' + (e.message || e); }
+    busy = ''; draw();
+  } }, 'Add a fresh copy');
+  const evalBtn = h('button', { class: 'btn', disabled: !!busy || noProject, onclick: async () => {
+    busy = 'eval'; message = 'Creating the blind test issues...'; draw();
+    try { const r = await invoke('loadEvalSet', { projectKey: project.value }); message = (r.existing ? 'The blind test set already exists: ' : 'Blind test set created: ') + Object.entries(r.set).map(([k, v]) => `${k}=${v}`).join(', '); await refresh(); } catch (e) { message = 'Could not create the test set: ' + (e.message || e); }
+    busy = ''; draw();
+  } }, 'Create the blind test set');
+
   const decisions = state.decisions.length
     ? h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Issue'), h('th', { scope: 'col' }, 'Decision'), h('th', { scope: 'col' }, 'Status'))),
         h('tbody', {}, state.decisions.map((d) => h('tr', {}, h('td', {}, d.issueKey), h('td', {}, d.title), h('td', {}, d.verdict ? `${d.status} (${d.verdict})` : d.status)))))
@@ -61,6 +73,12 @@ function draw() {
       h('div', {}, h('label', { for: 'project' }, 'Project'), project),
       h('div', {}, h('label', { for: 'mode' }, 'Text to use'), mode),
       h('div', { class: 'row' }, load), message ? h('p', { role: 'status' }, message) : null),
+    h('section', { class: 'section' }, h('h2', {}, 'Start again from "Not checked yet"'),
+      h('p', { class: 'muted' }, 'Adds a new, unchecked copy of one case. Earlier issues are not touched. Use it to record a demo from the start.'),
+      h('div', {}, h('label', { for: 'copycase' }, 'Case'), copyCase), h('div', { class: 'row' }, copyBtn)),
+    h('section', { class: 'section' }, h('h2', {}, 'Fair test set'),
+      h('p', { class: 'muted' }, 'Six extra issues with the blind copies of the notices. Checks on them are recorded but never raise an impact issue.'),
+      h('div', { class: 'row' }, evalBtn)),
     h('section', { class: 'section' }, h('h2', {}, 'Decisions'), decisions),
     h('section', { class: 'section' }, h('h2', {}, 'Paste a new notice'), paste),
     h('section', { class: 'section' }, h('h2', {}, 'Fair test runs'),

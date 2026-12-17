@@ -115,6 +115,17 @@ for (const c of cfg.cases) {
     if (!it.patterns.some((p) => oldText.includes(p) || newText.includes(p))) throw new Error(`${c.id}: inventory item not found: ${it.label}`);
   }
 
+  // The recall number must come from the same notice: openFDA initiation date equals the notice's earlier date, and the lot is in the record.
+  let recall = null;
+  if (c.recall) {
+    const rec = JSON.parse(fs.readFileSync(path.join(root, c.recall.file), 'utf8')).results.find((r) => r.recall_number === c.recall.number);
+    if (!rec) throw new Error(`${c.id}: recall ${c.recall.number} not in saved openFDA file`);
+    const init = `${rec.recall_initiation_date.slice(0, 4)}-${rec.recall_initiation_date.slice(4, 6)}-${rec.recall_initiation_date.slice(6)}`;
+    if (init !== c.recall.noticeDate) throw new Error(`${c.id}: recall initiation ${init} does not match notice date ${c.recall.noticeDate}`);
+    for (const it of c.inventory.filter((i) => i.kind === 'lot')) if (!rec.code_info.includes(it.patterns[0])) throw new Error(`${c.id}: lot ${it.patterns[0]} not in ${rec.recall_number}`);
+    if (!oldMeta.noticeDate?.includes('22') ) throw new Error(`${c.id}: old notice date is not the 22 July one`);
+    recall = { number: rec.recall_number, classification: rec.classification, initiated: init, firm: rec.recalling_firm, url: `https://api.fda.gov/device/enforcement.json?search=recall_number:%22${rec.recall_number}%22`, codeInfo: rec.code_info };
+  }
   for (const [dir, o, n] of [['sources', oldText, newText], ['blind', blindOld, blindNew]]) {
     const d = path.join(root, 'data', dir, c.id); fs.mkdirSync(d, { recursive: true });
     fs.writeFileSync(path.join(d, 'old.txt'), o); fs.writeFileSync(path.join(d, 'new.txt'), n);
@@ -122,7 +133,7 @@ for (const c of cfg.cases) {
   fs.writeFileSync(path.join(root, 'data/sources', c.id, 'meta.json'), JSON.stringify({ id: c.id, old: oldMeta, new: newMeta }, null, 2));
 
   for (const r of c.affectedRows ?? []) for (const v of [r.catalogue, r.lot]) if (v && !newText.includes(v)) throw new Error(`${c.id}: affected row value not in new source: ${v}`);
-  cases.push({ id: c.id, key: c.key, title: c.title, affectedRows: c.affectedRows ?? null, decision: { actionQuote: action, reasonQuote: reason }, inventory: c.inventory,
+  cases.push({ id: c.id, key: c.key, title: c.title, affectedRows: c.affectedRows ?? null, recall, decision: { actionQuote: action, reasonQuote: reason }, inventory: c.inventory,
     full: { old: { ...oldMeta, text: oldText }, new: { ...newMeta, text: newText } },
     blind: { old: { ...oldMeta, text: blindOld, sha256: oldMeta.blindSha256 }, new: { ...newMeta, text: blindNew, sha256: newMeta.blindSha256 } },
     laterPageForBaselines: { text: later, url: url(c.later) } });

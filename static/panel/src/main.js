@@ -81,8 +81,9 @@ function affected(s) {
   const a = s.assessment;
   if (!a || !a.verified || !['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED'].includes(a.verdict)) return null;
   const rows = s.affected?.length ? s.affected : [];
+  const rec = s.recall ? h('p', { class: 'muted' }, `FDA recall number ${s.recall.number} (${s.recall.classification}, initiated ${s.recall.initiated}). Same notice as the Then card.`) : null;
   if (!rows.length) return h('section', { class: 'section' }, h('h2', {}, 'Affected'), h('p', { class: 'muted' }, 'No product in your list is named in the new notice.'));
-  return h('section', { class: 'section' }, h('h2', {}, 'Affected'),
+  return h('section', { class: 'section' }, h('h2', {}, 'Affected'), rec,
     h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Kit or product'), h('th', { scope: 'col' }, 'Catalogue number'), h('th', { scope: 'col' }, 'Lot'))),
       h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, r.item), h('td', {}, r.catalogue ?? 'Not listed'), h('td', {}, r.lot ?? 'Not listed'))))));
 }
@@ -92,22 +93,27 @@ function actionBlock(s, reload) {
   if (!a || !a.verified || !['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED'].includes(a.verdict)) return null;
   const parts = [h('h2', {}, 'Action needed'), h('p', {}, a.actionNeeded)];
   if (a.impactIssueKey) parts.push(h('p', { class: 'muted' }, 'Impact issue: ' + a.impactIssueKey));
-  if (a.status === 'PENDING_REVIEW') {
-    if (!formFor) {
-      parts.push(h('div', { class: 'row' },
-        h('button', { class: 'btn primary', onclick: () => { formFor = 'APPROVED'; reload(false); } }, 'Approve'),
-        h('button', { class: 'btn', onclick: () => { formFor = 'REJECTED'; reload(false); } }, 'Reject')));
-    } else parts.push(decisionForm(reload));
-  }
   return h('section', { class: 'section' }, parts);
+}
+
+/** Approve / Reject sit right under the verdict so they are easy to find. */
+function reviewBar(s, reload) {
+  const a = s.assessment;
+  if (!a || !a.verified || !['NO_LONGER_HOLDS', 'STRICTER_THAN_NEEDED'].includes(a.verdict) || a.status !== 'PENDING_REVIEW') return null;
+  if (formFor) return decisionForm(reload);
+  return h('section', { class: 'review-bar', 'aria-label': 'Your decision' },
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', onclick: () => { formFor = 'APPROVED'; reload(false); } }, 'Approve'),
+      h('button', { class: 'btn', onclick: () => { formFor = 'REJECTED'; reload(false); } }, 'Reject')),
+    h('p', { class: 'muted' }, 'A person must decide. You will be asked for a reason, and it is saved with your name.'));
 }
 
 function decisionForm(reload) {
   const verb = formFor === 'APPROVED' ? 'Approve' : 'Reject';
-  const ta = h('textarea', { id: 'why', required: true, 'aria-describedby': 'why-err' });
+  const ta = h('textarea', { id: 'why', 'aria-describedby': 'why-err' });
   const err = h('p', { class: 'err', id: 'why-err', role: 'alert' });
   const go = h('button', { class: 'btn primary', type: 'submit' }, 'Confirm ' + verb.toLowerCase());
-  const form = h('form', { class: 'form', onsubmit: async (e) => {
+  const form = h('form', { class: 'form', novalidate: true, onsubmit: async (e) => {
     e.preventDefault();
     if (ta.value.trim().length < 3) { err.textContent = 'A reason is required.'; ta.focus(); return; }
     go.disabled = true; err.textContent = '';
@@ -126,7 +132,7 @@ function decisionForm(reload) {
 function auditBlock(s) {
   const trail = s.audit || [];
   const btn = h('button', { class: 'btn disclosure', 'aria-expanded': String(auditOpen), 'aria-controls': 'trail', onclick: () => { auditOpen = !auditOpen; draw(...view_(s)); } },
-    svg(ICONS.chevron, 16), `Audit trail (${trail.length} entries)`);
+    svg(ICONS.chevron, 16), `Audit trail (${trail.length} ${trail.length === 1 ? 'entry' : 'entries'})`);
   const list = h('ol', { class: 'timeline', id: 'trail', hidden: !auditOpen },
     trail.map((e) => h('li', {},
       h('div', { class: 'when' }, fmtTime(e.time), ' by ', e.actorType === 'person' ? e.actor : `${e.actor} (${e.actorType})`),
@@ -142,7 +148,7 @@ let reloadFn = () => {};
 function view_(s) {
   return [
     h('div', { class: 'stack' },
-      verdictBlock(s), evidence(s), whatBroke(s), affected(s), actionBlock(s, reloadFn), auditBlock(s),
+      verdictBlock(s), reviewBar(s, reloadFn), evidence(s), whatBroke(s), affected(s), actionBlock(s, reloadFn), auditBlock(s),
       h('p', { class: 'label-note' }, s.label))
   ];
 }

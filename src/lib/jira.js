@@ -45,7 +45,7 @@ async function tryClose(key) {
   } catch (e) { return { closed: false, reason: String(e.message).slice(0, 240) }; }
 }
 
-async function createDecisionIssue({ projectKey, def, label }) {
+async function createDecisionIssue({ projectKey, def, label, titleSuffix }) {
   const paras = [
     { type: 'paragraph', content: [{ type: 'text', text: label, marks: [{ type: 'strong' }] }] },
     heading('Decision'),
@@ -54,10 +54,11 @@ async function createDecisionIssue({ projectKey, def, label }) {
     heading('Source'),
     link(def.full.old.label + ' (' + def.full.old.url + ')', def.full.old.url),
     ...(def.full.old.note ? [def.full.old.note] : []),
+    ...(def.recall ? [`FDA recall number ${def.recall.number}, ${def.recall.classification}, initiated ${def.recall.initiated}.`] : []),
     heading('Products in scope'),
     ...def.inventory.map((i) => `${i.label}`),
   ];
-  const key = await createIssue(projectKey, `Safety decision: ${def.title}`, adf(paras), ['recall-ripple', 'decision-record']);
+  const key = await createIssue(projectKey, `Safety decision: ${def.title}${titleSuffix ? ' (' + titleSuffix + ')' : ''}`, adf(paras), ['recall-ripple', 'decision-record']);
   const closed = await tryClose(key);
   return { key, closed };
 }
@@ -70,6 +71,7 @@ async function createImpactIssue({ decisionKey, def, record, source, label }) {
     heading('What broke'), record.oldAssumption, record.whatChanged,
     heading('Then'), quote(record.oldQuote),
     heading('Now'), quote(record.newQuote), link(source.url, source.url),
+    ...(def.recall ? [heading('FDA recall'), `Recall number ${def.recall.number} (${def.recall.classification}, initiated ${def.recall.initiated}). Source: openFDA enforcement report.`] : []),
     heading('Affected (from the code match)'),
     ...(m.products.length ? m.products : ['No product in the inventory is named in the new notice.']),
     ...(m.lots.length ? [`Lots: ${m.lots.join(', ')}`] : []),

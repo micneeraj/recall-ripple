@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-09",
+    "results": {
+      "skip": 0,
+      "limit": 5,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "status": "Ongoing",
+      "city": "Toano",
+      "state": "VA",
+      "country": "United States",
+      "classification": "Class I",
+      "openfda": {},
+      "product_type": "Devices",
+      "event_id": "99761",
+      "recalling_firm": "AVID Medical, Inc.",
+      "address_1": "9000 Westmont Dr",
+      "address_2": "",
+      "postal_code": "23168-9351",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "E-Mail",
+      "distribution_pattern": "US Nationwide distribution.",
+      "recall_number": "Z-3194-2026",
+      "product_description": "Halyard IV START KIT NON-STERILE; 48 kits per case. Containing BD ChloraPrep Clear - 1 mL Applicator.  Kit Model Number: KRIV26-02.",
+      "product_quantity": "288 kits (6 cases)",
+      "reason_for_recall": "Convenience kits containing BD ChloraPrep Clear - 1 mL Applicator, which may be contaminated with Aspergillus penicillioides.",
+      "recall_initiation_date": "20260722",
+      "center_classification_date": "20260923",
+      "report_date": "20260930",
+      "code_info": "Kit Model Number: KRIV26-02. UDI-DI: 10809160460481. Lot Number: 1658437. Expiration Date: 1/31/2027",
+      "more_code_info": ""
+    },
+    {
+      "status": "Ongoing",
+      "city": "Toano",
+      "state": "VA",
+      "country": "United States",
+      "classification": "Class I",
+      "openfda": {},
+      "product_type": "Devices",
+      "event_id": "99672",
+      "recalling_firm": "AVID Medical, Inc.",
+      "address_1": "9000 Westmont Dr",
+      "address_2": "N/A",
+      "postal_code": "23168-9351",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "E-Mail",
+      "distribution_pattern": "US Nationwide distribution in the state of NE.",
+      "recall_number": "Z-3108-2026",
+      "product_description": "Halyard IV START KIT NON-STERILE  REF: KRIV26-02",
+      "product_quantity": "288 units",
+      "reason_for_recall": "Convenience kits contain BD ChloraPrep Clear - 1 mL and FREPP Clear 1.5 mL Applicators which are contaminated with Aspergillus penicillioides",
+      "recall_initiation_date": "20260714",
+      "center_classification_date": "20260914",
+      "report_date": "20260923",
+      "code_info": "Lot Number: 1658437 UDI: 10809160460481",
+      "more_code_info": ""
+    }
+  ]
+}

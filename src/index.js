@@ -37,6 +37,14 @@ resolver.define('loadCase', async (req) => {
   const { caseId, projectKey, mode } = req.payload;
   return svc.loadCase({ caseId, projectKey, mode: mode === 'blind' ? 'blind' : 'full', actor: { type: 'person', name: p.name } });
 });
+resolver.define('loadCopy', async (req) => {
+  const p = await personOf(req);
+  return svc.loadCopy({ caseId: req.payload.caseId, projectKey: req.payload.projectKey, actor: { type: 'person', name: p.name } });
+});
+resolver.define('loadEvalSet', async (req) => {
+  const p = await personOf(req);
+  return svc.loadEvalSet({ projectKey: req.payload.projectKey, actor: { type: 'person', name: p.name } });
+});
 resolver.define('caseIds', async () => ({ ids: svc.caseIds() }));
 resolver.define('pasteNotice', async (req) => {
   const p = await personOf(req);

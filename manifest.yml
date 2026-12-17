@@ -93,7 +93,6 @@ modules:
       resource: panel
       resolver:
         function: panel-resolver
-      viewportSize: large
       title: Recall Ripple
       icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
 

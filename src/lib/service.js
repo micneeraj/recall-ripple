@@ -28,15 +28,24 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
     return e;
   }
 
+  /** Per-issue info. Older data stored just the case id as a string; keep reading it. */
+  async function infoFor(issueKey) {
+    const v = await store.get(`issue:${issueKey}`);
+    if (!v) return null;
+    if (typeof v === 'string') { const m = await store.get(`case:${v}`); return { caseId: v, mode: m?.mode ?? 'full', legacy: true }; }
+    return v;
+  }
+  async function srcFor(issueKey, info, which) {
+    return (await store.get(`src:${issueKey}:${which}`)) ?? (await store.get(`src:${info.caseId}:${which}`));
+  }
   async function caseFor(issueKey) {
-    const caseId = await store.get(`issue:${issueKey}`);
-    if (!caseId) return null;
-    const meta = await store.get(`case:${caseId}`);
-    const def = byId(caseId);
-    if (!meta || !def) return null;
-    const oldSource = await store.get(`src:${caseId}:old`);
-    const newSource = await store.get(`src:${caseId}:new`);
-    return { caseId, meta, def, oldSource, newSource };
+    const info = await infoFor(issueKey);
+    const def = info && byId(info.caseId);
+    if (!def) return null;
+    const oldSource = await srcFor(issueKey, info, 'old');
+    const newSource = await srcFor(issueKey, info, 'new');
+    if (!oldSource || !newSource) return null;
+    return { caseId: info.caseId, meta: { issueKey, mode: info.mode }, def, oldSource, newSource };
   }
 
   function summarize(c) {
@@ -48,34 +57,53 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
       oldSource: pubSrc(c.oldSource), newSource: pubSrc(c.newSource),
       match,
       affected: affectedRows(c.def, c.newSource.text, match),
+      recall: c.def.recall ?? null,
     };
   }
   const pubSrc = (s) => ({ label: s.label, url: s.url, date: s.pageDate ?? null, noticeDate: s.noticeDate ?? null, sha256: s.sha256, note: s.note ?? null, retrieved: s.retrieved ?? null, pasted: !!s.pasted });
 
   // ---------- setup ----------
-  /** Loads ONE case: stores its source text and creates its Jira decision issue (once). Safe to call again. */
+  /** Creates one Jira decision issue plus its stored sources. Every call makes a NEW instance. */
+  async function createInstance({ def, mode, projectKey, actor, label }) {
+    const src = mode === 'blind' ? def.blind : def.full;
+    const r = await jira.createDecisionIssue({ projectKey, def, label: LABEL, titleSuffix: label });
+    const issueKey = r.key;
+    await store.set(`issue:${issueKey}`, { caseId: def.id, mode, loadedAt: now(), closed: r.closed, copyLabel: label ?? null });
+    await store.set(`src:${issueKey}:old`, src.old);
+    await store.set(`src:${issueKey}:new`, src.new);
+    const idx = (await store.get('index')) ?? [];
+    idx.push(issueKey); await store.set('index', idx);
+    await audit(issueKey, { actorType: actor.type, actor: actor.name, event: `Case loaded (${mode} text${label ? ', ' + label : ''})`, sourceUrl: src.new.url, sourceHash: src.new.sha256, detail: `old source ${src.old.sha256.slice(0, 12)}, new source ${src.new.sha256.slice(0, 12)}` });
+    return { ok: true, caseId: def.id, issueKey, title: def.title, mode, closed: r.closed?.closed ?? null, closeNote: r.closed?.reason ?? null };
+  }
+
+  /** Loads ONE case once. Calling it again returns the same issue and changes nothing. */
   async function loadCase({ caseId, mode = 'full', projectKey, actor }) {
     const def = byId(caseId);
     if (!def) return { ok: false, error: 'Unknown case.' };
-    const existing = await store.get(`case:${def.id}`);
-    const src = mode === 'blind' ? def.blind : def.full;
-    let issueKey = existing?.issueKey;
-    let closed = existing?.closed ?? null;
-    let created = false;
-    if (!issueKey) {
-      const r = await jira.createDecisionIssue({ projectKey, def, label: LABEL });
-      issueKey = r.key; closed = r.closed; created = true;
-    }
-    await store.set(`issue:${issueKey}`, def.id);
-    await store.set(`case:${def.id}`, { issueKey, mode, loadedAt: now(), closed });
-    await store.set(`src:${def.id}:old`, src.old);
-    await store.set(`src:${def.id}:new`, src.new);
-    if (created || existing?.mode !== mode) {
-      await store.delete(`assessment:${issueKey}`);
-      await store.delete(`attempts:${issueKey}`);
-      await audit(issueKey, { actorType: actor.type, actor: actor.name, event: `Case loaded (${mode} text)`, sourceUrl: src.new.url, sourceHash: src.new.sha256, detail: `old source ${src.old.sha256.slice(0, 12)}, new source ${src.new.sha256.slice(0, 12)}` });
-    }
-    return { ok: true, caseId: def.id, issueKey, title: def.title, mode, closed: closed?.closed ?? null, closeNote: closed?.reason ?? null };
+    const primary = await store.get(`case:${def.id}`);
+    if (primary?.issueKey) return { ok: true, caseId, issueKey: primary.issueKey, title: def.title, mode: primary.mode, closed: true, existing: true };
+    const r = await createInstance({ def, mode, projectKey, actor });
+    await store.set(`case:${def.id}`, { issueKey: r.issueKey, mode });
+    return r;
+  }
+
+  /** A fresh, unchecked copy of one case (for a demo video starting at "Not checked yet"). */
+  async function loadCopy({ caseId, projectKey, actor }) {
+    const def = byId(caseId);
+    if (!def) return { ok: false, error: 'Unknown case.' };
+    const label = 'fresh copy ' + now().slice(0, 16).replace('T', ' ');
+    return createInstance({ def, mode: 'full', projectKey, actor, label });
+  }
+
+  /** The fair-test set: six NEW issues in blind mode (no impact issues are ever raised from them). */
+  async function loadEvalSet({ projectKey, actor }) {
+    const existing = await store.get('evalset');
+    if (existing) return { ok: true, existing: true, set: existing };
+    const set = {};
+    for (const def of cases) set[def.id] = (await createInstance({ def, mode: 'blind', projectKey, actor, label: 'blind test' })).issueKey;
+    await store.set('evalset', set);
+    return { ok: true, existing: false, set };
   }
   const caseIds = () => cases.map((c) => c.id);
 
@@ -86,7 +114,7 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
     if (!text || String(text).trim().length < 40) return { ok: false, error: 'Paste the notice text (at least a few sentences).' };
     if (!/^https?:\/\//i.test(String(url ?? ''))) return { ok: false, error: 'Add the source URL (starting with http).' };
     const src = { label: 'Pasted notice', url, pageDate: date || null, text: String(text), sha256: sha256(String(text)), pasted: true, retrieved: now().slice(0, 10) };
-    await store.set(`src:${c.caseId}:new`, src);
+    await store.set(`src:${issueKey}:new`, src);
     await store.delete(`assessment:${issueKey}`);
     await store.delete(`attempts:${issueKey}`);
     await audit(issueKey, { actorType: actor.type, actor: actor.name, event: 'New notice pasted', sourceUrl: url, sourceHash: src.sha256 });
@@ -94,14 +122,16 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
   }
 
   async function listDecisions() {
+    const keys = [...((await store.get('index')) ?? [])];
+    for (const def of cases) { const m = await store.get(`case:${def.id}`); if (m?.issueKey && !keys.includes(m.issueKey)) keys.push(m.issueKey); }
     const rows = [];
-    for (const def of cases) {
-      const meta = await store.get(`case:${def.id}`);
-      if (!meta) continue;
-      const a = await store.get(`assessment:${meta.issueKey}`);
-      rows.push({ issueKey: meta.issueKey, title: def.title, status: a ? a.status : 'NOT_CHECKED', verdict: a?.verdict ?? null });
+    for (const key of keys) {
+      const info = await infoFor(key); const def = info && byId(info.caseId);
+      if (!def) continue;
+      const a = await store.get(`assessment:${key}`);
+      rows.push({ issueKey: key, title: def.title + (info.copyLabel ? ' (' + info.copyLabel + ')' : ''), caseId: def.id, mode: info.mode, status: a ? a.status : 'NOT_CHECKED', verdict: a?.verdict ?? null });
     }
-    return rows;
+    return rows.sort((x, y) => x.issueKey.localeCompare(y.issueKey, undefined, { numeric: true }));
   }
 
   async function getDecisionCase(issueKey) {
@@ -216,6 +246,6 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
   async function getEval(caseId) { return (await store.get(`eval:${caseId}`)) ?? []; }
   async function clearEval() { for (const def of cases) await store.delete(`eval:${def.id}`); }
 
-  return { loadCase, caseIds, pasteNotice, listDecisions, getDecisionCase, submitAssessment, decide, panelState, getAuditTrail, getEval, clearEval, LABEL };
+  return { loadCase, loadCopy, loadEvalSet, caseIds, pasteNotice, listDecisions, getDecisionCase, submitAssessment, decide, panelState, getAuditTrail, getEval, clearEval, LABEL };
 }
 module.exports = { makeService, LABEL };
