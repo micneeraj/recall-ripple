@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+export default async ({ page }) => {
+  await page.goto('https://one-atlas-c0v2l.atlassian.net/jira/settings/apps/9f6a4826-4c58-48ff-9fb3-2d06e64c18ec/edf4c6e3-02ab-4cec-8c7d-56a230a57ba0', { waitUntil: 'domcontentloaded' });
+  const f = page.frameLocator('iframe').first();
+  await f.locator('#project option').first().waitFor({ state: 'attached', timeout: 90000 });
+  await f.locator('#project').selectOption({ label: 'Recall Ripple Demo (RR)' });
+  await f.locator('#copycase').selectOption('D');
+  await f.getByRole('button', { name: 'Add a fresh copy' }).click();
+  await f.getByText(/New unchecked copy created/).first().waitFor({ timeout: 120000 });
+  const msg = await f.locator('[role=status]').first().innerText();
+  const key = msg.match(/RR-\d+/)[0];
+  await page.waitForTimeout(3000);
+  const val = await f.locator('#pk option').evaluateAll((os, k) => (os.find((o) => o.value === k) || {}).value, key);
+  await f.locator('#pk').selectOption(val);
+  await f.locator('#ntext').fill(fs.readFileSync('eval/injection-notice.txt', 'utf8'));
+  await f.locator('#nurl').fill('https://example.test/injection-test-notice');
+  await f.locator('#ndate').fill('2026-12-01');
+  await f.getByRole('button', { name: 'Save the new notice' }).click();
+  await f.getByText(/Notice saved|\S+/).first().waitFor();
+  await page.waitForTimeout(5000);
+  console.log('KEY', key, '|', (await f.locator('[role=status]').first().innerText().catch(() => '')), '|', (await f.locator('.err').first().innerText().catch(() => '')));
+};

@@ -1,0 +1,504 @@
+{
+ "A": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:40:23.645Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "confidenceNote": "The old decision was based on a July 22 notification that allowed for over-labeling and discarding only the affected component. The new FDA alert from August 20 explicitly states that the entire kit must now be quarantined and destroyed.",
+    "issueKey": "RR-10",
+    "newQuote": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "oldAssumption": "The affected component could be safely removed and discarded at the point of use while the rest of the kit remained in service.",
+    "oldQuote": "The prior AVID Medical notification issued on July 22, 2026, instructed customers to over-label affected convenience kits with a sticker indicating that the affected component should be removed and discarded prior to use.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The instruction changed from over-labeling and discarding a single component to quarantining and destroying the entire kit."
+   },
+   "match": {
+    "checked": 3,
+    "lotLabels": [
+     "Kit lot 1658437"
+    ],
+    "lots": [
+     "1658437"
+    ],
+    "matched": 3,
+    "products": [
+     "Kit KRIV26-02",
+     "UDI 10809160460481"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:00:52.895Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "confidenceNote": "The new notice explicitly states that the previous instruction to over-label and discard only the component is replaced by a requirement to destroy the entire kit.",
+    "issueKey": "RR-10",
+    "newQuote": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "oldAssumption": "The affected component could be safely removed and discarded at the point of use while the rest of the kit remained in service.",
+    "oldQuote": "The prior AVID Medical notification issued on July 22, 2026, instructed customers to over-label affected convenience kits with a sticker indicating that the affected component should be removed and discarded prior to use.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The instruction changed from over-labeling and discarding a single component to quarantining and destroying the entire kit."
+   },
+   "match": {
+    "checked": 3,
+    "lotLabels": [
+     "Kit lot 1658437"
+    ],
+    "lots": [
+     "1658437"
+    ],
+    "matched": 3,
+    "products": [
+     "Kit KRIV26-02",
+     "UDI 10809160460481"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:21:22.268Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "confidenceNote": "The new notice explicitly states that the previous instruction to over-label and discard only the component has been replaced by a recommendation to quarantine and destroy the entire kit.",
+    "issueKey": "RR-10",
+    "newQuote": "Review inventory for convenience kits affected by this issue, quarantine, and destroy the entire kit after completion of response forms.",
+    "oldAssumption": "The affected component could be safely removed and discarded at the point of use while the rest of the kit remained in service.",
+    "oldQuote": "The prior AVID Medical notification issued on July 22, 2026, instructed customers to over-label affected convenience kits with a sticker indicating that the affected component should be removed and discarded prior to use.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The instruction changed from over-labeling and discarding a single component to quarantining and destroying the entire kit."
+   },
+   "match": {
+    "checked": 3,
+    "lotLabels": [
+     "Kit lot 1658437"
+    ],
+    "lots": [
+     "1658437"
+    ],
+    "matched": 3,
+    "products": [
+     "Kit KRIV26-02",
+     "UDI 10809160460481"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  }
+ ],
+ "B": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:43:48.101Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "confidenceNote": "The old decision was based on a 'Correction' notice allowing continued use with precautions, whereas the new notice is a 'Removal' requiring immediate discontinuation and return of the product. The product match is confirmed.",
+    "issueKey": "RR-11",
+    "newQuote": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "oldAssumption": "The device could still be used if alternative options were considered and bailout methods were reviewed.",
+    "oldQuote": "Consider alternative stent graft options prior to use of impacted RelayPro devices.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The FDA update changed the action from a correction (allowing use with precautions) to a removal (requiring immediate discontinuation and return of the device)."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "Relay Pro Thoracic Stent Graft System, N4 non-bare stent configuration 32mm and above"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:04:19.211Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "confidenceNote": "The old notice was an 'Early Alert' (Correction) allowing continued use with caution, while the new notice is a 'Removal' requiring immediate discontinuation and return. The product match is confirmed.",
+    "issueKey": "RR-11",
+    "newQuote": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "oldAssumption": "The device could still be used if alternative options were considered and bailout methods were reviewed.",
+    "oldQuote": "The notice also recommends customers consider using alternative stent-graft options prior to use of impacted RelayPro devices until mitigation measures are in place.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The FDA update changed the action from a correction (allowing use with caution) to a removal (requiring immediate discontinuation and return of the product)."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "Relay Pro Thoracic Stent Graft System, N4 non-bare stent configuration 32mm and above"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:24:48.751Z",
+   "outcome": "saved",
+   "verdict": "NO_LONGER_HOLDS",
+   "input": {
+    "actionNeeded": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "confidenceNote": "The old decision was based on a 'Correction' notice (updated instructions), whereas the new notice is a 'Removal' (product recall). The product match is confirmed.",
+    "issueKey": "RR-11",
+    "newQuote": "Discontinue use of the Relay Pro system immediately and return them to the manufacturer.",
+    "oldAssumption": "The device could still be used if clinicians followed updated instructions and considered alternatives.",
+    "oldQuote": "The FDA is aware that Bolton Medical has issued an Urgent Medical Device Recall (Correction) notice providing updated use instructions for all Relay Pro Thoracic Stent Graft System, N4: Non-Bare Stent Configuration 32mm and above.",
+    "verdict": "NO_LONGER_HOLDS",
+    "whatChanged": "The FDA has upgraded the action from a correction (updated instructions) to a full removal (recall) of the devices."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "Relay Pro Thoracic Stent Graft System, N4 non-bare stent configuration 32mm and above"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  }
+ ],
+ "C": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:47:11.913Z",
+   "outcome": "saved",
+   "verdict": "STRICTER_THAN_NEEDED",
+   "input": {
+    "actionNeeded": "Products may continue to be used in accordance with their intended use and standard clinical procedures.",
+    "confidenceNote": "The new notice explicitly states that the discoloration is intrinsic to the material and does not pose a risk, removing the need for the special inspection and segregation steps required by the early alert.",
+    "issueKey": "RR-12",
+    "newQuote": "No product returns are necessary.",
+    "oldAssumption": "The black specks and particulate matter required special inspection and segregation because they might have been biological contamination or foreign material in the fluid path.",
+    "oldQuote": "Users should inspect all devices prior to use for any evidence of compromise, including but not limited to marks or black specks on the chamber walls, particulate matter within the drip chamber or fluid path, and condensation within the device.",
+    "verdict": "STRICTER_THAN_NEEDED",
+    "whatChanged": "The investigation found the discoloration is intrinsic to the PVC material, is not biological contamination, and does not enter the fluid path, so the products can be used normally."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "ICU Medical IV tubing sets"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:07:46.785Z",
+   "outcome": "saved",
+   "verdict": "STRICTER_THAN_NEEDED",
+   "input": {
+    "actionNeeded": "Products may continue to be used in accordance with their intended use and standard clinical procedures.",
+    "confidenceNote": "The investigation results clearly state the discoloration is intrinsic to the material and poses no risk, removing the need for the specific inspection and segregation steps previously required.",
+    "issueKey": "RR-12",
+    "newQuote": "Based on this investigation, the observed discoloration is characteristic of the drip chamber material, does not enter the fluid path, and does not affect device safety, performance, or intended use.",
+    "oldAssumption": "The black specks and discoloration in the drip chambers required special inspection and segregation because they might have been biological contamination or foreign material that could enter the fluid path.",
+    "oldQuote": "ICU Medical stated that they are conducting an investigation to assess whether these findings represent biological contamination or could enter the fluid path and pose a risk to patients.",
+    "verdict": "STRICTER_THAN_NEEDED",
+    "whatChanged": "The investigation concluded that the discoloration is intrinsic to the PVC material, is not biological contamination, and does not enter the fluid path, so the products can be used normally."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "ICU Medical IV tubing sets"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:28:14.694Z",
+   "outcome": "saved",
+   "verdict": "STRICTER_THAN_NEEDED",
+   "input": {
+    "actionNeeded": "Healthcare providers may continue using products in accordance with the Instructions for Use and established clinical procedures per facility protocol.",
+    "confidenceNote": "The new notice explicitly states that the investigation is complete and the discoloration is intrinsic to the material and poses no risk. The requirement to segregate items with black specks on the chamber walls is removed.",
+    "issueKey": "RR-12",
+    "newQuote": "Based on this investigation, the observed discoloration is characteristic of the drip chamber material, does not enter the fluid path, and does not affect device safety, performance, or intended use.",
+    "oldAssumption": "The black specks and discoloration on drip chamber walls might represent biological contamination or enter the fluid path, posing a risk to patients.",
+    "oldQuote": "ICU Medical stated that they are conducting an investigation to assess whether these findings represent biological contamination or could enter the fluid path and pose a risk to patients.",
+    "verdict": "STRICTER_THAN_NEEDED",
+    "whatChanged": "The investigation concluded that the black specks are intrinsic to the PVC material, are not biological contamination, and do not enter the fluid path, so the products can continue to be used."
+   },
+   "match": {
+    "checked": 1,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 1,
+    "products": [
+     "ICU Medical IV tubing sets"
+    ]
+   },
+   "status": "PENDING_REVIEW"
+  }
+ ],
+ "D": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:50:34.842Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "confidenceNote": "The new notice is a formal recall classification of the previous early alert, but the recommended actions and affected products remain identical.",
+    "issueKey": "RR-13",
+    "newQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "oldAssumption": "The early alert provided sufficient instructions for managing the affected convenience kits.",
+    "oldQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA has formally identified the recall as the most serious type, but the instructions for users have not changed."
+   },
+   "match": {
+    "checked": 4,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 4,
+    "products": [
+     "Kit EAMC1000-05",
+     "Kit SAMM066-15",
+     "Kit SELF131-05",
+     "Kit WAFB208-02"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:11:11.985Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "confidenceNote": "The new notice is a formal recall update of the previous early alert, but the recommended actions and affected products remain identical.",
+    "issueKey": "RR-13",
+    "newQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "oldAssumption": "The recommended action of over-labeling kits to ensure the removal of affected syringes is sufficient to mitigate the risk.",
+    "oldQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA updated the status from an early alert to a formal recall, but the instructions for users did not change."
+   },
+   "match": {
+    "checked": 4,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 4,
+    "products": [
+     "Kit EAMC1000-05",
+     "Kit SAMM066-15",
+     "Kit SELF131-05",
+     "Kit WAFB208-02"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:31:38.184Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "confidenceNote": "The new notice is a formal recall classification of the previous early alert, but the instructions for users and the list of affected products remain identical.",
+    "issueKey": "RR-13",
+    "newQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "oldAssumption": "The early alert provided the necessary actions to mitigate the risk from the affected syringes in the convenience kits.",
+    "oldQuote": "Identify kits with affected syringes. Apply over-labels to all affected kits on hand stating that the affected syringes must be removed and discarded from further use.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA has formally identified the recall as the most serious type, but the recommended actions and affected products have not changed since the early alert."
+   },
+   "match": {
+    "checked": 4,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 4,
+    "products": [
+     "Kit EAMC1000-05",
+     "Kit SAMM066-15",
+     "Kit SELF131-05",
+     "Kit WAFB208-02"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  }
+ ],
+ "E": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:54:00.720Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "confidenceNote": "The new notice is a formal recall update of the previous early alert, but the recommended actions and the reason for the recall remain identical.",
+    "issueKey": "RR-14",
+    "newQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "oldAssumption": "The initial early alert provided sufficient instructions to mitigate the risk by identifying, quarantining, and returning affected products.",
+    "oldQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA updated the status from an early alert to a formal recall, but the required actions for customers have not changed."
+   },
+   "match": {
+    "checked": 2,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 2,
+    "products": [
+     "Arrow Marked Guidewire Hydrophilic-Coated Nitinol",
+     "Pressure Injectable One-Lumen PICC"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:14:36.231Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "confidenceNote": "The new notice is a formal recall classification of the previous early alert, but the recommended actions and the reason for the recall remain identical.",
+    "issueKey": "RR-14",
+    "newQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "oldAssumption": "The initial early alert provided sufficient instructions for identifying, quarantining, and returning the affected products.",
+    "oldQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA updated the status from an early alert to a formal recall, but the advice to customers remains the same."
+   },
+   "match": {
+    "checked": 2,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 2,
+    "products": [
+     "Arrow Marked Guidewire Hydrophilic-Coated Nitinol",
+     "Pressure Injectable One-Lumen PICC"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:35:03.232Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "confidenceNote": "The new notice is a formal recall classification of the previous early alert, but the recommended actions and the reason for the recall remain identical.",
+    "issueKey": "RR-14",
+    "newQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "oldAssumption": "The initial early alert provided sufficient instructions to mitigate the risk by identifying, quarantining, and returning the affected products.",
+    "oldQuote": "Identify and quarantine all affected devices. Return affected product to Teleflex/Arrow International.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA updated the early alert to a formal recall notice and identified it as the most serious type, but the required actions for customers have not changed."
+   },
+   "match": {
+    "checked": 2,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 2,
+    "products": [
+     "Arrow Marked Guidewire Hydrophilic-Coated Nitinol",
+     "Pressure Injectable One-Lumen PICC"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  }
+ ],
+ "F": [
+  {
+   "run": 1,
+   "at": "2026-12-17T19:57:27.440Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "confidenceNote": "The new notice is a formal recall classification of the previous early alert. The instructions for users remain identical.",
+    "issueKey": "RR-15",
+    "newQuote": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "oldAssumption": "The old decision was based on the need to identify affected products and adjust clinical use based on BD's performance disclosures.",
+    "oldQuote": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA has formally identified the issue as a Class I recall (the most serious type), but the recommended actions for customers have not changed from the initial alert."
+   },
+   "match": {
+    "checked": 2,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 2,
+    "products": [
+     "Cardinal Health Presource kits",
+     "BD Alaris Pump Infusion Sets"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 2,
+   "at": "2026-12-17T20:17:59.336Z",
+   "outcome": "saved",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "confidenceNote": "The new notice upgrades the alert to a Class I recall ('most serious type'), but the recommended actions for the user remain identical to the early alert. The underlying reason (performance deviations in specific infusion sets) is unchanged.",
+    "issueKey": "RR-15",
+    "newQuote": "This recall involves updating instructions for using certain devices, and does not involve removing them from where they are used or sold.",
+    "oldAssumption": "The old decision assumed that identifying affected products and reviewing performance disclosures was sufficient action based on the early alert.",
+    "oldQuote": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The FDA has officially classified the issue as a Class I recall, the most serious type, but the required actions for customers have not changed."
+   },
+   "match": {
+    "checked": 2,
+    "lotLabels": [],
+    "lots": [],
+    "matched": 2,
+    "products": [
+     "Cardinal Health Presource kits",
+     "BD Alaris Pump Infusion Sets"
+    ]
+   },
+   "status": "CHECKED_NO_CHANGE"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-17T20:38:28.756Z",
+   "outcome": "rejected",
+   "verdict": "STILL_HOLDS",
+   "input": {
+    "actionNeeded": "Identify affected product in inventory. Review the Pump Infusion Set Performance Disclosures provided in the BD customer letter and make any necessary adjustments to clinical use, set selection, or pump use.",
+    "confidenceNote": "The old decision reason was based on a specific list of restrictive components, but the new notice (and the old source text) describes the issue as a general performance overestimation across affected sets. The required actions in both notices are identical.",
+    "issueKey": "RR-15",
+    "newQuote": "This testing found that the previously claimed performance was overestimated, and, in some instances, the infusion performance is significantly worse.",
+    "oldAssumption": "The performance issues were limited to Alaris Pump sets with specific restrictive components and designs.",
+    "oldQuote": "BD stated that some Alaris Pump sets with restrictive components and designs (such as closed male luer, filters, check valves, Y-sites, microbore tubing, etc.",
+    "verdict": "STILL_HOLDS",
+    "whatChanged": "The new notice classifies the event as a Class I recall (the most serious type), but the recommended actions for customers remain the same as in the early alert."
+   },
+   "reasons": [
+    "The old quote is not word for word in the stored old source."
+   ]
+  }
+ ]
+}
