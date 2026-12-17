@@ -1,0 +1,23 @@
+{
+  "id": "F",
+  "old": {
+    "label": "FDA early alert",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-cardinal-health-updates-use-instructions-presource-packs-containing-bd-alaris-pump",
+    "archiveUrl": "https://web.archive.org/web/20261020181842/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-cardinal-health-updates-use-instructions-presource-packs-containing-bd-alaris-pump",
+    "snapshot": "20261020181842",
+    "pageDate": "10/20/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "d22c5f112df3db27ce596c6e9602b36682313b309208b8b85d5ef5a0fcb869a9",
+    "blindSha256": "2625012d0f145d60d7163261277598954eedc80c159f3465244cf5a13167f731"
+  },
+  "new": {
+    "label": "FDA later update",
+    "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/convenience-kit-correction-cardinal-health-updates-use-instructions-presource-packs-containing-bd",
+    "archiveUrl": "https://web.archive.org/web/20261206182507/https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/convenience-kit-correction-cardinal-health-updates-use-instructions-presource-packs-containing-bd",
+    "snapshot": "20261206182507",
+    "pageDate": "11/09/2026",
+    "retrieved": "2026-12-17",
+    "sha256": "db7df2901ddf4c8458a35b48435f8920faa72d7133727d3b05583967ffc8e9c9",
+    "blindSha256": "847081cfdc6197b0e141643a913609135e54574304f34d094eab874ab6709b8f"
+  }
+}

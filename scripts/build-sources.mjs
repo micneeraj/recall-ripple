@@ -11,7 +11,7 @@ const sha = (t) => crypto.createHash('sha256').update(t, 'utf8').digest('hex');
 const retrieved = new Date().toISOString().slice(0, 10);
 
 // Lines that are website furniture, not notice content.
-const FURNITURE = /^(Medical Device Recalls and Early Alerts|What is a Medical Device Recall\?|What is an Early Alert\?|Recall and Alert Resources|How do I recognize a UDI on a label\?|AccessGUDID database.*|Benefits of a UDI System|How do I report a problem\?|Unique Device Identifier \(UDI\)|The unique device identifier \(UDI\) helps.*|Health care professionals and consumers may report.*|CDRH Medical Device Recall Database|FDA Enforcement Report|Regula.*|Content current as of:?|Contact Information|Additional FDA Resources|Full List of Affected (Devices|Lots)|Custom.*|Feedba.*|\d\d/\d\d/\d{4})$/;
+const FURNITURE = /^(Medical Device Recalls and Early Alerts|What is a Medical Device Recall\?|What is an Early Alert\?|Recall and Alert Resources|How do I recognize a UDI on a label\?|AccessGUDID database.*|Benefits of a UDI System|How do I report a problem\?|Unique Device Identifier \(UDI\)|The unique device identifier \(UDI\) helps.*|Health care professionals and consumers may report.*|CDRH Medical Device Recall Database|FDA Enforcement Report|Regula.*|Content current as of:?|Contact Information|Additional FDA Resources|Full List of Affected (Devices|Lots)|Custom.*|Feedba.*|\d\d\/\d\d\/\d{4})$/;
 
 function clean(raw) {
   const out = [];

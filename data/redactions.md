@@ -41,3 +41,11 @@ Only sentences that say whether advice has or has not changed, or that name the 
 - DateActions
 - 11/30/2026The FDA updated this communication to inform the public that this issue has been classified as a Class I Recall.
 - 11/10/2026The FDA issued an Early Alert communication to notify the public of a potentially high-risk device issue.
+
+## F new
+- This is an update to an Early Alert.
+- The affected products and recommendations for what to do with the devices below have not changed.
+- Timeline of Communication Updates
+- DateActions
+- 11/09/2026The FDA updated this communication to inform the public that this issue has been classified as a Class I Recall.
+- 10/20/2026The FDA issued an Early Alert communication to notify the public of a potentially high-risk device issue.

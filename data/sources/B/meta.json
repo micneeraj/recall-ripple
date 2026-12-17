@@ -7,8 +7,8 @@
     "snapshot": "20260428205918",
     "pageDate": "04/28/2026",
     "retrieved": "2026-12-17",
-    "sha256": "f6a1da847f7cdf185039deb9502b41456e88284389cb3f9a45388312f922d231",
-    "blindSha256": "60685305b8abf0838bb2ab42bf6b00b57680937ac0f7db5679449e0035174457"
+    "sha256": "a3da91eb6677df9f657ff6a3b80ced15850a16927a3c9c7f8fdf22dddf723e12",
+    "blindSha256": "0eca50bfcaf54b2da15f7a79b6d6b514705dce69fb313b7f1dd38adc7e4ea94c"
   },
   "new": {
     "label": "FDA later update",
@@ -17,7 +17,7 @@
     "snapshot": "20261212130528",
     "pageDate": "07/17/2026",
     "retrieved": "2026-12-17",
-    "sha256": "c2ca85367ec48c5094118bbdc49dd46ce67cdf81c13511dc5623c07dc80000ea",
-    "blindSha256": "280b5dd8883b1c1dca209943d26ec4115b9ad60330f148af8bf4b4426f827ace"
+    "sha256": "46d00b0133acc783c4ea45c5406b16f9fc9525db9e0d7f5835ca5054c169d064",
+    "blindSha256": "93b8086c26b7c3471fdc8a93ec2f64e6cbb567b0791b3953d9e08163b53c08e9"
   }
 }

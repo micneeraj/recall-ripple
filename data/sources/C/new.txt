@@ -46,4 +46,3 @@ Timeline of Communication Updates
 DateActions
 10/05/2026The FDA updated this communication to include new information on the reason for the correction, provide updated recommendations, and to inform the public that this issue has been classified as a Class II Recall.
 05/27/2026The FDA issued an Early Alert communication to notify the public of a potentially high-risk device issue.
-10/05/2026
