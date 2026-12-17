@@ -53,25 +53,31 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
   const pubSrc = (s) => ({ label: s.label, url: s.url, date: s.pageDate ?? null, noticeDate: s.noticeDate ?? null, sha256: s.sha256, note: s.note ?? null, retrieved: s.retrieved ?? null, pasted: !!s.pasted });
 
   // ---------- setup ----------
-  /** Loads the six cases: stores source text, creates one Jira decision issue per case. mode: 'full' (demo) or 'blind' (evaluation). */
-  async function loadCases({ mode = 'full', projectKey, actor }) {
-    const out = [];
-    for (const def of cases) {
-      const existing = await store.get(`case:${def.id}`);
-      const src = mode === 'blind' ? def.blind : def.full;
-      let issueKey = existing?.issueKey;
-      if (!issueKey) issueKey = await jira.createDecisionIssue({ projectKey, def, label: LABEL });
-      await store.set(`issue:${issueKey}`, def.id);
-      await store.set(`case:${def.id}`, { issueKey, mode, loadedAt: now() });
-      await store.set(`src:${def.id}:old`, src.old);
-      await store.set(`src:${def.id}:new`, src.new);
+  /** Loads ONE case: stores its source text and creates its Jira decision issue (once). Safe to call again. */
+  async function loadCase({ caseId, mode = 'full', projectKey, actor }) {
+    const def = byId(caseId);
+    if (!def) return { ok: false, error: 'Unknown case.' };
+    const existing = await store.get(`case:${def.id}`);
+    const src = mode === 'blind' ? def.blind : def.full;
+    let issueKey = existing?.issueKey;
+    let closed = existing?.closed ?? null;
+    let created = false;
+    if (!issueKey) {
+      const r = await jira.createDecisionIssue({ projectKey, def, label: LABEL });
+      issueKey = r.key; closed = r.closed; created = true;
+    }
+    await store.set(`issue:${issueKey}`, def.id);
+    await store.set(`case:${def.id}`, { issueKey, mode, loadedAt: now(), closed });
+    await store.set(`src:${def.id}:old`, src.old);
+    await store.set(`src:${def.id}:new`, src.new);
+    if (created || existing?.mode !== mode) {
       await store.delete(`assessment:${issueKey}`);
       await store.delete(`attempts:${issueKey}`);
       await audit(issueKey, { actorType: actor.type, actor: actor.name, event: `Case loaded (${mode} text)`, sourceUrl: src.new.url, sourceHash: src.new.sha256, detail: `old source ${src.old.sha256.slice(0, 12)}, new source ${src.new.sha256.slice(0, 12)}` });
-      out.push({ caseId: def.id, issueKey, title: def.title, mode });
     }
-    return out;
+    return { ok: true, caseId: def.id, issueKey, title: def.title, mode, closed: closed?.closed ?? null, closeNote: closed?.reason ?? null };
   }
+  const caseIds = () => cases.map((c) => c.id);
 
   /** "Paste a new notice": replaces the new source for a decision and opens a fresh check. */
   async function pasteNotice({ issueKey, text, url, date, actor }) {
@@ -210,6 +216,6 @@ function makeService({ store, jira, cases, now = () => new Date().toISOString() 
   async function getEval(caseId) { return (await store.get(`eval:${caseId}`)) ?? []; }
   async function clearEval() { for (const def of cases) await store.delete(`eval:${def.id}`); }
 
-  return { loadCases, pasteNotice, listDecisions, getDecisionCase, submitAssessment, decide, panelState, getAuditTrail, getEval, clearEval, LABEL };
+  return { loadCase, caseIds, pasteNotice, listDecisions, getDecisionCase, submitAssessment, decide, panelState, getAuditTrail, getEval, clearEval, LABEL };
 }
 module.exports = { makeService, LABEL };

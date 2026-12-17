@@ -32,11 +32,12 @@ resolver.define('decide', async (req) => {
   return svc.decide({ issueKey: key, decision, reason, accountId: p.accountId, displayName: p.name });
 });
 resolver.define('setupState', async () => ({ projects: await jira.listProjects(), decisions: await svc.listDecisions() }));
-resolver.define('loadCases', async (req) => {
+resolver.define('loadCase', async (req) => {
   const p = await personOf(req);
-  const { projectKey, mode } = req.payload;
-  return { loaded: await svc.loadCases({ mode: mode === 'blind' ? 'blind' : 'full', projectKey, actor: { type: 'person', name: p.name } }) };
+  const { caseId, projectKey, mode } = req.payload;
+  return svc.loadCase({ caseId, projectKey, mode: mode === 'blind' ? 'blind' : 'full', actor: { type: 'person', name: p.name } });
 });
+resolver.define('caseIds', async () => ({ ids: svc.caseIds() }));
 resolver.define('pasteNotice', async (req) => {
   const p = await personOf(req);
   return svc.pasteNotice({ ...req.payload, actor: { type: 'person', name: p.name } });

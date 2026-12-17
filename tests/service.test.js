@@ -10,7 +10,7 @@ function setup() {
   const store = { get: async (k) => (mem.has(k) ? structuredClone(mem.get(k)) : undefined), set: async (k, v) => void mem.set(k, structuredClone(v)), delete: async (k) => void mem.delete(k) };
   let n = 0; const issues = []; const comments = [];
   const jira = {
-    createDecisionIssue: async () => `RR-${++n}`,
+    createDecisionIssue: async () => ({ key: `RR-${++n}`, closed: { closed: true } }),
     createImpactIssue: async (a) => { issues.push(a); return `RR-${100 + issues.length}`; },
     commentOnIssue: async (k, t) => void comments.push([k, t]),
   };
@@ -20,7 +20,7 @@ const agent = { type: 'agent', name: 'Recall Ripple agent' };
 const person = { accountId: 'acc-1', displayName: 'Neeraj Kumar' };
 
 async function avid(svc) {
-  await svc.loadCases({ mode: 'full', projectKey: 'RR', actor: { type: 'code', name: 'Setup' } });
+  for (const id of svc.caseIds()) await svc.loadCase({ caseId: id, mode: 'full', projectKey: 'RR', actor: { type: 'code', name: 'Setup' } });
   const list = await svc.listDecisions();
   const a = list.find((r) => r.title.includes('AVID IV Start Kit'));
   const full = await svc.getDecisionCase(a.issueKey);
@@ -97,7 +97,7 @@ test('injection: notice text asking for STILL_HOLDS cannot create a verdict by i
 
 test('blind mode records evaluation runs without creating issues, and allows repeats', async () => {
   const { svc, issues } = setup();
-  await svc.loadCases({ mode: 'blind', projectKey: 'RR', actor: { type: 'code', name: 'Setup' } });
+  for (const id of svc.caseIds()) await svc.loadCase({ caseId: id, mode: 'blind', projectKey: 'RR', actor: { type: 'code', name: 'Setup' } });
   const key = (await svc.listDecisions())[0].issueKey;
   const full = await svc.getDecisionCase(key);
   for (let i = 0; i < 2; i++) await svc.submitAssessment({ issueKey: key, verdict: 'STILL_HOLDS', oldAssumption: 'a', whatChanged: 'b', actionNeeded: 'c', confidenceNote: 'd' }, agent);
@@ -108,4 +108,12 @@ test('blind mode records evaluation runs without creating issues, and allows rep
 test('expected verdicts file covers all six cases and is not part of the app source', () => {
   assert.deepStrictEqual(Object.keys(expected).sort(), ['A', 'B', 'C', 'D', 'E', 'F']);
   assert.ok(!JSON.stringify(cases).includes('NO_LONGER_HOLDS'));
+});
+
+test('loading a case twice does not add a second "case loaded" entry or a second issue', async () => {
+  const { svc, mem } = setup();
+  const a = { caseId: 'A', mode: 'full', projectKey: 'RR', actor: { type: 'code', name: 'Setup' } };
+  const r1 = await svc.loadCase(a); const r2 = await svc.loadCase(a);
+  assert.strictEqual(r1.issueKey, r2.issueKey);
+  assert.strictEqual(mem.get(`audit:${r1.issueKey}`).length, 1);
 });

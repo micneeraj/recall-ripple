@@ -14,8 +14,17 @@ function draw() {
   const noProject = !state.projects.length;
   const load = h('button', { class: 'btn primary', disabled: !!busy || noProject, onclick: async () => {
     busy = 'load'; message = ''; draw();
-    try { const r = await invoke('loadCases', { projectKey: project.value, mode: mode.value }); message = `Loaded ${r.loaded.length} cases: ` + r.loaded.map((x) => x.issueKey).join(', ') + '.'; await refresh(); }
-    catch (e) { message = 'Could not load the cases: ' + (e.message || e); }
+    try {
+      const { ids } = await invoke('caseIds'); const done = []; const notes = [];
+      for (const id of ids) {
+        message = `Loading case ${id} (${done.length + 1} of ${ids.length})`; draw();
+        const r = await invoke('loadCase', { caseId: id, projectKey: project.value, mode: mode.value });
+        if (!r.ok) throw new Error(r.error);
+        done.push(r.issueKey); if (r.closed === false) notes.push(`${r.issueKey}: left open (${r.closeNote})`);
+      }
+      message = `Loaded ${done.length} cases: ${done.join(', ')}.` + (notes.length ? ' ' + notes.join(' ') : '');
+      await refresh();
+    } catch (e) { message = 'Could not load the cases: ' + (e.message || e); }
     busy = ''; draw();
   } }, busy === 'load' ? 'Loading' : 'Load the six public FDA cases');
 

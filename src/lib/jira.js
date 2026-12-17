@@ -37,9 +37,12 @@ async function createIssue(projectKey, summary, description, labels) {
 async function tryClose(key) {
   try {
     const t = await call('GET', route`/rest/api/3/issue/${key}/transitions`);
-    const done = t.transitions.find((x) => x.to?.statusCategory?.key === 'done');
-    if (done) await call('POST', route`/rest/api/3/issue/${key}/transitions`, { transition: { id: done.id } });
-  } catch (e) { console.warn('Could not close decision issue', key, e.message); }
+    const names = t.transitions.map((x) => `${x.name}->${x.to?.name}(${x.to?.statusCategory?.key})`).join(', ');
+    const done = t.transitions.find((x) => x.to?.statusCategory?.key === 'done') ?? t.transitions.find((x) => /done|close|resolve|complete/i.test(x.name));
+    if (!done) return { closed: false, reason: `No transition to a done status. Available: ${names || 'none'}` };
+    await call('POST', route`/rest/api/3/issue/${key}/transitions`, { transition: { id: done.id } });
+    return { closed: true, reason: null };
+  } catch (e) { return { closed: false, reason: String(e.message).slice(0, 240) }; }
 }
 
 async function createDecisionIssue({ projectKey, def, label }) {
@@ -55,8 +58,8 @@ async function createDecisionIssue({ projectKey, def, label }) {
     ...def.inventory.map((i) => `${i.label}`),
   ];
   const key = await createIssue(projectKey, `Safety decision: ${def.title}`, adf(paras), ['recall-ripple', 'decision-record']);
-  await tryClose(key);
-  return key;
+  const closed = await tryClose(key);
+  return { key, closed };
 }
 
 async function createImpactIssue({ decisionKey, def, record, source, label }) {
