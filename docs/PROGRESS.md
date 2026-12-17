@@ -28,3 +28,20 @@ Waiting on: Rovo availability. After AVID works: Node 24.22.1+, newer Forge CLI,
 - Real Rovo run 1 on RR-1 (AVID), "Check decision RR-1 against its new notice.": agent called get-decision-case, then submit-assessment; Rovo asked the user to confirm the write ("Please review", Confirm selected); after confirm the gate accepted the quotes, verdict NO_LONGER_HOLDS, impact issue RR-7 created and linked ("relates to"); panel on RR-1 shows the verdict, Then/Now, affected kit/lot, "made by Recall Ripple agent (Rovo)".
 - Credit meter still showed 0 after the run (delay of hours). Cost per run NOT yet confirmed. No second run until the meter shows it.
 - Not done: Approve/Reject clicked by a person, dark mode screenshots, Hallmark audit, other five cases, blind eval, MCP test, README.
+
+## Stage 4: instructions at context compaction (18 Dec 2026)
+Neeraj approved RR-1 in the panel. His orders, in order (do not stop unless login, money or going public):
+0. Check RR-1 audit trail has 3 entries (loaded, assessment saved, human approval) with his name, time, reason, chain intact. If reason not asked/saved: bug, fix.
+Credits: demo org has 202,000, pay-as-you-go disabled. Stay under 2,000 credits total. Report real cost per run when the meter shows it (do not wait for it).
+1. AVID dates: Then/Now cards, source links and recall number must all come from the SAME AVID notice. Then = 22 July so Now must be the 20 August letter, not 18 August.
+2. Panel must not scroll inside its own frame. Approve must be easy to reach with a note beside it that a reason is required. Check light and dark mode, run Hallmark audit, fix real findings.
+3. Test empty reason is blocked. Test Reject on a SEPARATE test case, not on RR-1.
+4. Freeze the agent prompt, run all six cases 3 times each on blind copies. Report raw counts incl. failures.
+5. Prompt injection test in real Rovo.
+6. Update Node within 24 (>=24.22.1), update Forge CLI, add app.rovo, test rovo:mcp, redeploy, retest AVID.
+7. Add a way to load a fresh copy of the AVID case so the demo video starts at "Not checked yet".
+8. README: judges need a site with Rovo; free cloud developer sites may not show it; give the forge site provision steps. State case F swap and the AVID restatement. Credit line "Built by Neeraj Kumar". No AI credit anywhere, no Co-Authored-By.
+
+Environment facts: project C:\Users\neeraj\Projects\recall-ripple. Demo site https://one-atlas-c0v2l.atlassian.net (project RR; RR-1..RR-6 cases; RR-7 impact issue for AVID). One Chrome window with debug port 9333 (profile .playwright-session/chrome-profile); relaunch with Start-Process chrome.exe --remote-debugging-port=9333 --user-data-dir=... if closed. Drive scripts: node scripts/drive.mjs scripts/steps/<file>.mjs (steps export default async ({page, shot})). Setup page URL: https://one-atlas-c0v2l.atlassian.net/jira/settings/apps/9f6a4826-4c58-48ff-9fb3-2d06e64c18ec/edf4c6e3-02ab-4cec-8c7d-56a230a57ba0. CLI 14.2.0 on Node 24.20.0. Never use plain `python` (Windows stub hangs). Tests: node --test tests/core.test.js tests/service.test.js (18 pass).
+Case facts: A uses early alert iv-start-kit (Aug 20 letter, July 22 prior). F swapped to the Cardinal "updates-use-instructions" pair. B later = 17 Jul 2026 capture (stop use and return). D's FDA timeline mentions "changes to What to do" but saved What to Do sections are identical.
+Open items on RR-1 run: Rovo confirmed write via "Please review" box (Confirm selected). Cost per run still unknown (meter lagged).
