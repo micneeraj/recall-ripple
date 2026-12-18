@@ -136,3 +136,9 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/9f6a4826-4c58-48ff-9fb3-2d06e64c18ec
+  rovo:
+    tag: recall
+    description: Finds closed safety decisions that new FDA notices have broken.
+    keywords:
+      - fda-recall
+      - safety

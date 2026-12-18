@@ -74,7 +74,8 @@ Case B (stent graft) is written plainly and respectfully, with no alarm colours.
 - **Case F is a substitution.** The FDA page named in our original plan could not be retrieved from the archive (it returned "not archived"). We replaced it with the Cardinal Health "updates use instructions" pair, and compared both pages: the "What to Do" sections are the same, so the advice did not change.
 - **Case B.** The later page is the 12 December 2026 capture of the FDA page (content current 17 July 2026), which says to discontinue use and return the system. The May capture said "not changed", so it was not used.
 - **Case D.** FDA's own timeline mentions "changes to the 'What to do' section", but the two saved "What to Do" sections are identical, so we treat it as unchanged advice. A reader may see it differently.
-- **App note.** `app.rovo` (tag, description, keywords) is declared in the manifest as required for `rovo:mcp` from 5 January 2027.
+- **App note.** `app.rovo` (tag, description, keywords) is declared in the manifest, because it is required for `rovo:mcp` from 5 January 2027. It needs Forge CLI 16 (CLI 14 rejects the field), which needs Node 24.22.1 or later.
+- **`rovo:mcp` honesty.** The MCP server exposes only the three read-only tools. We checked it lints clean, deploys, and that the read-only tools answer inside Rovo. We did not test it from an external MCP client.
 
 ## Safety rules we built in
 

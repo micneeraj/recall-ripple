@@ -58,3 +58,12 @@ Open items on RR-1 run: Rovo confirmed write via "Please review" box (Confirm se
 - New: Add a fresh copy (any case) and Create the blind test set on the setup page.
 - Node: portable Node 24.24.0 (checksum verified) in C:\Users\neeraj\tools\node24; Forge CLI 16.2.0 in C:\Users\neeraj\tools\npm-global (npm prefix was set to that folder). System Node is still 24.20.0 and CLI 14.2.0. CLI 16 keeps its login in a file store, so it needs its own `forge login` (STOP POINT). Use: export PATH="/c/Users/neeraj/tools/npm-global:/c/Users/neeraj/tools/node24:$PATH".
 - Not done yet (needs the CLI 16 login): add app.rovo, lint, redeploy, retest AVID, rovo:mcp test, final Hallmark audit pass on the redeployed build.
+
+## Stage 6: CLI 16, app.rovo, redeploy, AVID retest, MCP (18 Dec 2026)
+- forge whoami through powershell.exe with CLI 16.2.0 on Node 24.24.0: logged in. (Run Forge through PowerShell with: $env:Path="C:\Users\neeraj\tools\npm-global;C:\Users\neeraj\tools\node24;"+$env:Path)
+- Added app.rovo to manifest.yml: tag recall, a 63-character description, keywords fda-recall and safety. Rules found by the linter: tag and keywords must be lowercase with hyphens. forge lint: No issues found (the earlier app.rovo warning is gone).
+- Deployed to development (app version 2.7.0). 18 of 18 tests pass on Node 24.24.0.
+- AVID retest on a fresh copy RR-17 (RR-1 and its approval untouched): real Rovo run gave NO_LONGER_HOLDS, impact issue RR-18 created and linked, panel shows Then 22 July / Now 20 August, recall number Z-3194-2026, kit KRIV26-02, lot 1658437, Approve and Reject with the reason note, audit trail 2 entries.
+- rovo:mcp: there is no MCP client in the CLI, so it was tested through Rovo. The default Rovo agent, asked to use the Recall Ripple (read only) tools, listed the decisions with their status (RR-1 APPROVED NO_LONGER_HOLDS, the others NOT_CHECKED at that time). I could not prove from the chat whether that went through the MCP server or through the agent's own list action, so rovo:mcp is "declared, lints clean, deploys, read-only tools answered in Rovo" and not "proven through an external MCP client".
+- A test-script mistake: while testing MCP my script clicked leftover "Confirm selected" buttons from the earlier chat. Checked afterwards: no duplicate issue (RR-18 is the only new impact issue) and RR-17's audit has 2 entries.
+- Credits after this stage not re-read; meter was 420 after ~21 runs before this stage. About 2 further runs here.
