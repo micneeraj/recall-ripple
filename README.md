@@ -6,6 +6,8 @@
 
 Built by Neeraj Kumar for Codegeist 2026 (category: Apps for Specialized Industries). Atlassian Forge, Rovo agent, Rovo MCP server, Jira issue panel.
 
+**Demo video:** https://youtu.be/mXsc-oUEiUw
+
 > Same kit. Same lot. The old decision no longer holds.
 
 ## What it does
