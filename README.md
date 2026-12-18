@@ -51,9 +51,9 @@ Notes: the first `forge site provision` may print a "RUNNING" or "FAILED" status
    forge install --demo-site --product jira -e development
    ```
 2. In Jira create a project (any type). Our demo uses key `RR`.
-3. Open **Apps, then Recall Ripple setup**. Pick the project and press **Load the six public FDA cases**. Six closed decision issues appear.
-4. Open the first one (the AVID IV start kit). In the issue, use **View app actions, then Recall Ripple** to show the panel. It says "Not checked yet".
-5. Open **Ask Rovo**, choose **Change agent**, search **Recall Ripple**, and ask: *Check decision RR-1 against its new notice.* Rovo asks you to confirm the write ("Please review", then **Confirm selected**). Confirm it.
+3. You need to be a site admin. Click the **gear icon**, then **Marketplace apps**, then **Recall Ripple setup** in the left sidebar under **Apps**. Pick the project, keep **Full notice text** selected (not "Blind copies"), and press **Load the six public FDA cases**. Six closed decision issues appear.
+4. Open the first case, the AVID IV start kit. The Recall Ripple panel appears in the issue under the description (scroll down). The other way is **View app actions** (the grid icon beside the title), then **Recall Ripple**. It says "Not checked yet".
+5. Open **Ask Rovo**, choose **Change agent**, search **Recall Ripple**, and ask: *Check the AVID IV start kit decision against its new notice.* Rovo asks you to confirm the write ("Please review", then **Confirm selected**). Confirm it.
 6. Reload the issue. The panel shows the verdict, the Then and Now cards with source links, the affected kit and lot, and an impact issue.
 7. Press **Approve** or **Reject**. A reason is required.
 

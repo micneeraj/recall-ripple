@@ -111,9 +111,9 @@ Let the model read and let code check. A failure that is logged is more useful t
 **After installing:**
 
 1. Make sure the site has a Jira project where you can create issues. Create one if needed.
-2. Open Jira settings, Apps, then Recall Ripple setup. Choose the project and press "Load the six public FDA cases". Six closed decision issues appear.
-3. Open the first issue (the AVID IV start kit). Use "View app actions", then Recall Ripple, to show the panel. It says "Not checked yet".
-4. Open Ask Rovo, choose Change agent, search for Recall Ripple, and ask: "Check decision (the issue key) against its new notice." Confirm when Rovo shows "Please review".
+2. You need to be a site admin. Click the gear icon, then Marketplace apps, then "Recall Ripple setup" in the left sidebar under Apps. Choose the project, keep "Full notice text" selected (not "Blind copies"), and press "Load the six public FDA cases". Six closed decision issues appear.
+3. Open the first case, the AVID IV start kit. The Recall Ripple panel appears in the issue under the description (scroll down). The other way is "View app actions" (the grid icon beside the title), then Recall Ripple. It says "Not checked yet".
+4. Open Ask Rovo, choose Change agent, search for Recall Ripple, and ask: "Check the AVID IV start kit decision against its new notice." Confirm when Rovo shows "Please review".
 5. Reload the issue. The panel shows the verdict, the Then and Now sentences with links, the affected kit and lot, and a linked impact issue.
 6. Press Approve or Reject and type a reason. It is required.
 
