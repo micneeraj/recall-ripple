@@ -85,7 +85,7 @@ Case B (stent graft) is written plainly and respectfully, with no alarm colours.
 - **Case B.** The later page is the 12 December 2026 capture of the FDA page (content current 17 July 2026), which says to discontinue use and return the system. The May capture said "not changed", so it was not used.
 - **Case D.** FDA's own timeline mentions "changes to the 'What to do' section", but the two saved "What to Do" sections are identical, so we treat it as unchanged advice. A reader may see it differently.
 - **App note.** `app.rovo` (tag, description, keywords) is declared in the manifest, because it is required for `rovo:mcp` from 5 January 2027. It needs Forge CLI 16 (CLI 14 rejects the field), which needs Node 24.22.1 or later.
-- **`rovo:mcp` honesty.** The MCP server exposes only the three read-only tools. We checked it lints clean, deploys, and that the read-only tools answer inside Rovo. We did not test it from an external MCP client.
+- **`rovo:mcp` honesty.** The MCP server exposes only the three read-only tools. On 18 December 2026 we connected to it from MCP Inspector (outside Rovo) after an admin enabled the tools under Connected apps, signed in with Atlassian OAuth, listed the three tools and called each once against the demo site; all three returned real data. Details and raw outputs: `eval/mcp-external-test.md`. Tested with one client (MCP Inspector), one site, the development environment. Atlassian lists external MCP access as Preview. The OAuth consent screen asked for Read, Write and Search even though the tools only read. We did not call anything that writes from outside, and we could not confirm the Rovo credit cost of the calls because the meter lags.
 
 ## Notes on the test, challenges and troubleshooting
 

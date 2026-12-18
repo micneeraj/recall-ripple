@@ -86,7 +86,7 @@ This is not the same as NOT_ENOUGH_EVIDENCE. That verdict is saved only when the
 - Six hand picked public cases. A small test, not proof of accuracy. No percentages on purpose.
 - The baseline rules are simple rules that I wrote. A smarter rule could do better.
 - Manual checks only. There is no monitoring of the FDA.
-- rovo:mcp passes the Forge lint, deploys, and its read only tools answered inside Rovo. It was not tested from an external MCP client.
+- rovo:mcp passes the Forge lint and deploys. On 18 December 2026 we also connected to it from MCP Inspector, an MCP client outside Rovo, through Atlassian OAuth after an admin enabled the tools. We listed the three read only tools and called each once on the demo site, and all returned real data (eval/mcp-external-test.md). One client, one site, development environment, Preview feature. The consent screen asked for Read, Write and Search although the tools only read. The Rovo credit cost of these calls was not confirmed.
 - The injection test was one run.
 - Notes on case A (the July instruction is FDA's own restatement), case D (unchanged advice, FDA's timeline suggests otherwise) and case F (a substituted notice pair), plus challenges and setup troubleshooting, are in the README: https://github.com/micneeraj/recall-ripple#readme
 - A demonstration. Not a regulated quality system, not medical or legal advice.
@@ -99,7 +99,7 @@ Let the model read and let code check. A failure that is logged is more useful t
 
 - Plan: automatic monitoring of FDA notices, so that a new notice can trigger a check without a person starting it. This does not exist today.
 - Always submit and show the second answer after a gate refusal.
-- More cases, real internal decisions with the owner's consent, and an external MCP client test.
+- More cases, real internal decisions with the owner's consent, and tests with more external MCP clients.
 - Supplier letters and other sources, and review by quality and regulatory people.
 
 ## Try it
