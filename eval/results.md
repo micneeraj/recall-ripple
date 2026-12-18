@@ -23,6 +23,8 @@
 | E Arrow wire guides | STILL_HOLDS | STILL_HOLDS | STILL_HOLDS | STILL_HOLDS |
 | F Cardinal / BD Alaris | STILL_HOLDS | STILL_HOLDS | STILL_HOLDS | **rejected by the evidence gate (no verdict saved)** |
 
+**17 of 18 runs correct, 1 refused by the evidence gate, 0 wrong.**
+
 **Counts over 18 runs**
 
 - Verdict saved and equal to the expected verdict: **17**

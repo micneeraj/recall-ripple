@@ -89,7 +89,7 @@ A blind copy of each notice (the decision sentences removed, every redaction log
 
 Results (full detail and raw agent outputs in `eval/results.md` and `eval/raw-agent-runs.json`), 3 real Rovo runs per case, 18 runs, frozen prompt, nothing rerun or dropped:
 
-- Recall Ripple: 17 of 18 runs saved the expected verdict, 0 saved a wrong verdict, 1 run (case F, run 3) was refused by the evidence gate and saved no verdict.
+- Recall Ripple: **17 of 18 runs correct, 1 refused by the evidence gate, 0 wrong.** The one refused run (case F, run 3) saved no verdict.
 - Per case, the three baseline rules against the 3 cases that should alert (A, B, C) and the 3 that should not (D, E, F):
 
 | Method | Right alerts | False alerts | Missed |
