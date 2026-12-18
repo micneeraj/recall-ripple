@@ -32,7 +32,7 @@
 - No verdict saved: **1** (case F, run 3)
 - Evidence gate passed (both quotes word for word in the stored sources): 17 of 18 submissions
 
-**The one failure (F, run 3).** The evidence gate refused the submission: "The old quote is not word for word in the stored old source." The agent's old quote had been cut short (it ended at "etc."). The gate worked as designed and nothing wrong was shown. Rovo then proposed a corrected second submission (different old quote, same verdict), but the saved record contains no second attempt for this run. The test script stopped watching after its fixed window, and the cause of the missing second attempt is not confirmed. We kept the run as a failure and did not rerun it.
+**The one failure (F, run 3).** The evidence gate refused the submission: "The old quote is not word for word in the stored old source." The agent's old quote had been cut short (it ended at "etc."). The gate worked as designed and nothing wrong was shown. Rovo then proposed a corrected second submission (different old quote, same verdict), but the chat log shows it still waiting for the "Confirm selected" click when the run ended, so it never reached the app. The saved record therefore has one refused submission and no verdict. This is not NOT_ENOUGH_EVIDENCE, which is saved only when a second submission also fails the gate. We believe the test script stopped watching too early, but this was not proven. We kept the run as a failure and did not rerun it.
 
 **Per case (majority of 3 runs):** 6 of 6 cases agree with the expected verdict. Count of cases where all 3 runs had a saved, matching verdict: 5 of 6.
 

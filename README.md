@@ -1,6 +1,8 @@
 # Recall Ripple
 
-**Regulatory decision intelligence for Jira.** When the FDA or a supplier changes its advice, Recall Ripple finds which closed safety decisions in Jira no longer hold. It stays quiet when they still do.
+**Regulatory decision intelligence for Jira.** When the FDA or a supplier changes its advice, a person can ask Recall Ripple whether a closed safety decision in Jira still holds. It says so, with quoted sources, and it creates nothing when the decision still holds.
+
+**It is a manual check today.** A person opens Rovo on a decision issue and asks the agent to check it against a new notice. The app does not watch the FDA and does not detect changes on its own. Automatic monitoring is only a plan.
 
 Built by Neeraj Kumar for Codegeist 2026 (category: Apps for Specialized Industries). Atlassian Forge, Rovo agent, Rovo MCP server, Jira issue panel.
 
@@ -19,6 +21,12 @@ Built by Neeraj Kumar for Codegeist 2026 (category: Apps for Specialized Industr
 `STRICTER_THAN_NEEDED` never relaxes a safety step by itself: a person reviews it.
 
 Out of scope: predicting which companies are affected, dashboards, charts, accuracy percentages, automatic reopening of old issues.
+
+## Install it (production link for judges)
+
+Installation link (Jira, production): [Install Recall Ripple](https://developer.atlassian.com/console/install/9f6a4826-4c58-48ff-9fb3-2d06e64c18ec?signature=AYABeLY%2F9LIZfMUmoqh689h7vGsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJxF7Gikt1DCl0Pa9dNch9wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMfMu6x6CYEDtkKEUgIBEIA7xneBgD61AEhUz3NfwudXgIQmL9TwtfpCroM%2Fa7TgZXn5Jcy0WUUov%2FF7dOULrV68Ftz%2FySYWvc2atsEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrH91%2Fu%2FaoU22M8wDwNME9AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFatGPvksHCOMbFJyAgEQgDslGGBdlIC3EifmtzyB%2Fb7iutUIvZvmfT8P7k0GZpE%2F2hi%2F6Ta5VHnYOeUVSpfziyAKEH7QqA7yny6dywAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASrtXzLVDF7FSMnYT0Ix2ecAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy3NwHHarc47YUFaA8CARCAO6V7KqY9g25hFfHW%2B0JjfbMtT3MG4ukW8ks%2FrY7R%2BULFzEUYYPkwtpePzy0qN%2FUbxRDWP0KSayOMG0%2BcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAJ%2BeZOfSu51xbMnVkz%2Fy16T%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKoCz%2FUJQ9cx7ayqpkYhbK73l%2BeuxuZHXnbR1wLOaNq32afO4S9g8f%2FX7rG0nR6bnBvV493CzeG7G6kyM%2BoV13F11k%3D&product=jira)
+
+You must be an admin of the Jira site. The site needs Rovo enabled (see the next section). After installing, follow "Set up" below, from step 3.
 
 ## Important for judges: you need a site where Rovo works
 
@@ -76,6 +84,15 @@ Case B (stent graft) is written plainly and respectfully, with no alarm colours.
 - **Case D.** FDA's own timeline mentions "changes to the 'What to do' section", but the two saved "What to Do" sections are identical, so we treat it as unchanged advice. A reader may see it differently.
 - **App note.** `app.rovo` (tag, description, keywords) is declared in the manifest, because it is required for `rovo:mcp` from 5 January 2027. It needs Forge CLI 16 (CLI 14 rejects the field), which needs Node 24.22.1 or later.
 - **`rovo:mcp` honesty.** The MCP server exposes only the three read-only tools. We checked it lints clean, deploys, and that the read-only tools answer inside Rovo. We did not test it from an external MCP client.
+
+## Notes on the test, challenges and troubleshooting
+
+- **Case F run 3 (the refused run).** The agent's old quote was cut short, so the evidence gate refused it. Only that first answer reached the app. Rovo then proposed a second answer, but the chat log shows it still waiting for the Confirm click when the run ended, so it was never submitted and the app saved no verdict at all (not even NOT_ENOUGH_EVIDENCE, which is saved only when a second answer also fails). We believe the test script stopped too early, but this was not proven. It is counted as a failure and was not rerun.
+- **Free developer sites may not show Rovo.** Our first free site had no Ask Rovo button. We moved to Atlassian's official Forge demo site.
+- **FDA blocks scripted access.** We used the Internet Archive, which sometimes rate limits or goes offline.
+- **Tooling.** Forge CLI 16 needs Node 24.22.1 or later and keeps its login in its own place, so it needs its own `forge login`. CLI 14 rejects `app.rovo`.
+- **Credits.** The Rovo meter lags by hours. Keep pay as you go off while testing.
+- **Panel layout.** The panel first scrolled inside its own frame. It now fits its content, and Approve and Reject sit under the verdict.
 
 ## Safety rules we built in
 
